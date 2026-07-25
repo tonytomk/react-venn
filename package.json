@@ -1,0 +1,56 @@
+{
+  "name": "react-venn",
+  "version": "0.1.0",
+  "description": "An interactive, beautiful React Venn diagram component supporting 2-set and 3-set diagrams.",
+  "author": "Tony Tom K",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "venn",
+    "venn-diagram",
+    "svg",
+    "data-visualization",
+    "typescript",
+    "vite"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/react-venn.js",
+      "require": "./dist/react-venn.umd.cjs"
+    },
+    "./style.css": "./dist/react-venn.css",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^25.5.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^29.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vite-plugin-dts": "^4.4.0",
+    "vitest": "^4.1.4"
+  }
+}
