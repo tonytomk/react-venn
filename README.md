@@ -2,6 +2,11 @@
 
 An interactive, beautiful React Venn diagram component supporting 2-set, 3-set, and 4-set diagrams.
 
+## Demo
+
+- **Live Demo**: [https://tonytomk.github.io/react-venn-example/](https://tonytomk.github.io/react-venn-example/)
+- **Example App Source**: [https://github.com/tonytomk/react-venn-example](https://github.com/tonytomk/react-venn-example)
+
 ## Features
 
 - **2-Set, 3-Set & 4-Set Support**: Seamlessly render Venn diagrams for up to four sets.
