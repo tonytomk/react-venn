@@ -13,14 +13,26 @@ export interface Circle {
 
 export interface RegionPath {
   id: string;
-  path: string;
+  path: string; // The base path string (or empty if using ellipse/includes)
   labelPosition: Point;
   label: string;
   value: number;
+  
+  // For 4-set diagrams using clip/mask
+  isMasked?: boolean;
+  baseId?: string;       // Which shape to draw (e.g. 'A')
+  clipIds?: string[];    // Which shapes to clip to (e.g. ['B', 'C'])
+  maskIds?: string[];    // Which shapes to exclude (e.g. ['D'])
 }
 
 const REGION_IDS_2 = ['A', 'B', 'AB'] as const;
 const REGION_IDS_3 = ['A', 'B', 'C', 'AB', 'BC', 'CA', 'ABC'] as const;
+const REGION_IDS_4 = [
+  'A', 'B', 'C', 'D',
+  'AB', 'AC', 'AD', 'BC', 'BD', 'CD',
+  'ABC', 'ABD', 'ACD', 'BCD',
+  'ABCD'
+] as const;
 
 const DEFAULT_LABELS_2: Record<(typeof REGION_IDS_2)[number], string> = {
   A: 'Set A',
@@ -38,6 +50,13 @@ const DEFAULT_LABELS_3: Record<(typeof REGION_IDS_3)[number], string> = {
   ABC: 'Set A & Set B & Set C',
 };
 
+const DEFAULT_LABELS_4: Record<(typeof REGION_IDS_4)[number], string> = {
+  A: 'Set A', B: 'Set B', C: 'Set C', D: 'Set D',
+  AB: 'A & B', AC: 'A & C', AD: 'A & D', BC: 'B & C', BD: 'B & D', CD: 'C & D',
+  ABC: 'A & B & C', ABD: 'A & B & D', ACD: 'A & C & D', BCD: 'B & C & D',
+  ABCD: 'A & B & C & D',
+};
+
 /**
  * Converts a sets array to a region id (e.g. ['A', 'B'] → 'AB').
  */
@@ -50,13 +69,21 @@ export function setsToRegionId(sets: string[]): string {
  */
 export function parseVennDataItems(
   items: VennDataItem[],
-  setsCount: 2 | 3
-): { values: Venn2Data | Venn3Data; regionLabels: Record<string, string> } {
-  const validRegions = setsCount === 2 ? REGION_IDS_2 : REGION_IDS_3;
-  const values: Venn2Data | Venn3Data =
-    setsCount === 2
-      ? { A: 0, B: 0, AB: 0 }
-      : { A: 0, B: 0, C: 0, AB: 0, BC: 0, CA: 0, ABC: 0 };
+  setsCount: 2 | 3 | 4
+): { values: any; regionLabels: Record<string, string> } {
+  const validRegions = setsCount === 2 ? REGION_IDS_2 : setsCount === 3 ? REGION_IDS_3 : REGION_IDS_4;
+  let values: any;
+  if (setsCount === 2) {
+    values = { A: 0, B: 0, AB: 0 };
+  } else if (setsCount === 3) {
+    values = { A: 0, B: 0, C: 0, AB: 0, BC: 0, CA: 0, ABC: 0 };
+  } else {
+    values = {
+      A: 0, B: 0, C: 0, D: 0,
+      AB: 0, AC: 0, AD: 0, BC: 0, BD: 0, CD: 0,
+      ABC: 0, ABD: 0, ACD: 0, BCD: 0, ABCD: 0
+    };
+  }
   const regionLabels: Record<string, string> = {};
 
   for (const item of items) {
@@ -355,6 +382,104 @@ export function get3SetVennPaths(
     { id: 'CA', path: pathCA, labelPosition: posCA, label: resolveRegionLabel('CA', regionLabels, DEFAULT_LABELS_3), value: data.CA },
     { id: 'ABC', path: pathABC, labelPosition: posABC, label: resolveRegionLabel('ABC', regionLabels, DEFAULT_LABELS_3), value: data.ABC },
   ];
+}
+
+/**
+ * Returns a <path d="..."> string for a rotated ellipse.
+ */
+export function getEllipsePath(cx: number, cy: number, rx: number, ry: number, rotDeg: number): string {
+  // Convert rotation to radians for exact point calculation (not strictly necessary for SVG A command)
+  const rad = (rotDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+
+  // We need a start point and end point. Let's use the left and right extremities in local space
+  const x1 = cx - rx * cos;
+  const y1 = cy - rx * sin;
+  const x2 = cx + rx * cos;
+  const y2 = cy + rx * sin;
+
+  return `M ${x1} ${y1} A ${rx} ${ry} ${rotDeg} 1 1 ${x2} ${y2} A ${rx} ${ry} ${rotDeg} 1 1 ${x1} ${y1}`;
+}
+
+/**
+ * Generate logical regions for a 4-set Venn Diagram using ellipses.
+ * Paths are returned as empty; rendering relies on masking/clipping via isMasked property.
+ */
+export function get4SetVennPaths(
+  width: number,
+  height: number,
+  data: any = {},
+  regionLabels: Record<string, string> = {}
+): { regions: RegionPath[]; basePaths: Record<string, string> } {
+  const cx = width / 2;
+  const cy = height / 2;
+  const scale = Math.min(width, height) / 400;
+
+  // Exact layout without bottom slivers
+  const rx = 120 * scale;
+  const ry = 60 * scale;
+
+  // A: Green (bottom-left), B: Red (bottom-right)
+  // C: Yellow (top-left), D: Blue (top-right)
+  const basePaths: Record<string, string> = {
+    A: getEllipsePath(cx - 64 * scale, cy + 20 * scale, rx, ry, 50),
+    B: getEllipsePath(cx + 64 * scale, cy + 20 * scale, rx, ry, -50),
+    C: getEllipsePath(cx - 12 * scale, cy - 20 * scale, rx, ry, 50),
+    D: getEllipsePath(cx + 12 * scale, cy - 20 * scale, rx, ry, -50),
+  };
+
+  const getPos = (rxOff: number, ryOff: number): Point => ({
+    x: cx + rxOff * scale,
+    y: cy + ryOff * scale,
+  });
+
+  const regions: RegionPath[] = [];
+  for (const id of REGION_IDS_4) {
+    const setsIn = id.split('');
+    const setsOut = ['A', 'B', 'C', 'D'].filter((s) => !setsIn.includes(s));
+    
+    // Centered label positions for rx=120, cx=64 layout
+    let pos: Point = { x: cx, y: cy };
+    switch (id) {
+      case 'A': pos = getPos(-110, 20); break;
+      case 'B': pos = getPos(110, 20); break;
+      case 'C': pos = getPos(-50, -80); break;
+      case 'D': pos = getPos(50, -80); break;
+      
+      case 'AB': pos = getPos(0, 95); break;
+      case 'CD': pos = getPos(0, -60); break;
+      
+      case 'AC': pos = getPos(-80, -20); break;
+      case 'BD': pos = getPos(80, -20); break;
+      
+      case 'AD': pos = getPos(-45, 55); break;
+      case 'BC': pos = getPos(45, 55); break;
+      
+      case 'ABC': pos = getPos(-25, 60); break;
+      case 'ABD': pos = getPos(25, 60); break;
+      
+      case 'ACD': pos = getPos(-30, -10); break;
+      case 'BCD': pos = getPos(30, -10); break;
+      
+      case 'ABCD': pos = getPos(0, 42); break;
+      default: break;
+    }
+
+    regions.push({
+      id,
+      path: '',
+      labelPosition: pos,
+      label: resolveRegionLabel(id, regionLabels, DEFAULT_LABELS_4),
+      value: data[id] || 0,
+      isMasked: true,
+      baseId: setsIn[0],
+      clipIds: setsIn.slice(1),
+      maskIds: setsOut,
+    });
+  }
+
+  return { regions, basePaths };
 }
 
 /**

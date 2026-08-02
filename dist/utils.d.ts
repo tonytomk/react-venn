@@ -14,6 +14,10 @@ export interface RegionPath {
     labelPosition: Point;
     label: string;
     value: number;
+    isMasked?: boolean;
+    baseId?: string;
+    clipIds?: string[];
+    maskIds?: string[];
 }
 /**
  * Converts a sets array to a region id (e.g. ['A', 'B'] → 'AB').
@@ -22,8 +26,8 @@ export declare function setsToRegionId(sets: string[]): string;
 /**
  * Parses array-based Venn data into internal region values and label map.
  */
-export declare function parseVennDataItems(items: VennDataItem[], setsCount: 2 | 3): {
-    values: Venn2Data | Venn3Data;
+export declare function parseVennDataItems(items: VennDataItem[], setsCount: 2 | 3 | 4): {
+    values: any;
     regionLabels: Record<string, string>;
 };
 export declare const THEMES: Record<string, VennTheme>;
@@ -50,6 +54,18 @@ export declare function get2SetVennPaths(width: number, height: number, customRa
  * Generate SVG paths and label positions for a 3-set Venn Diagram.
  */
 export declare function get3SetVennPaths(width: number, height: number, customRadius?: number, spacingFactor?: number, data?: Venn3Data, regionLabels?: Record<string, string>): RegionPath[];
+/**
+ * Returns a <path d="..."> string for a rotated ellipse.
+ */
+export declare function getEllipsePath(cx: number, cy: number, rx: number, ry: number, rotDeg: number): string;
+/**
+ * Generate logical regions for a 4-set Venn Diagram using ellipses.
+ * Paths are returned as empty; rendering relies on masking/clipping via isMasked property.
+ */
+export declare function get4SetVennPaths(width: number, height: number, data?: any, regionLabels?: Record<string, string>): {
+    regions: RegionPath[];
+    basePaths: Record<string, string>;
+};
 /**
  * Helper to resolve VennTheme object based on user options
  */

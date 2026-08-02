@@ -4,10 +4,12 @@ import {
   VennRegionInfo,
   Venn2Data,
   Venn3Data,
+  Venn4Data,
 } from './types';
 import {
   get2SetVennPaths,
   get3SetVennPaths,
+  get4SetVennPaths,
   resolveTheme,
   parseVennDataItems,
   RegionPath,
@@ -46,7 +48,7 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const resolvedTheme = useMemo(() => resolveTheme(theme), [theme]);
-  const isSupported = setsCount === 2 || setsCount === 3;
+  const isSupported = setsCount === 2 || setsCount === 3 || setsCount === 4;
 
   // Track hover state for tooltips
   const [hoveredRegion, setHoveredRegion] = useState<RegionPath | null>(null);
@@ -55,7 +57,7 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
   // Parse array data into internal values and region labels
   const { values, regionLabels } = useMemo(() => {
     if (isSupported) {
-      return parseVennDataItems(data, setsCount as 2 | 3);
+      return parseVennDataItems(data, setsCount as 2 | 3 | 4);
     }
     return { values: { A: 0, B: 0, AB: 0 } as Venn2Data, regionLabels: {} };
   }, [data, setsCount, isSupported]);
@@ -72,41 +74,59 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
     } else if (setsCount === 3) {
       const d = values as Venn3Data;
       return (
-        (d.A || 0) +
-        (d.B || 0) +
-        (d.C || 0) +
-        (d.AB || 0) +
-        (d.BC || 0) +
-        (d.CA || 0) +
+        (d.A || 0) + (d.B || 0) + (d.C || 0) +
+        (d.AB || 0) + (d.BC || 0) + (d.CA || 0) +
         (d.ABC || 0)
+      );
+    } else if (setsCount === 4) {
+      const d = values as Venn4Data;
+      return (
+        (d.A || 0) + (d.B || 0) + (d.C || 0) + (d.D || 0) +
+        (d.AB || 0) + (d.AC || 0) + (d.AD || 0) + (d.BC || 0) + (d.BD || 0) + (d.CD || 0) +
+        (d.ABC || 0) + (d.ABD || 0) + (d.ACD || 0) + (d.BCD || 0) +
+        (d.ABCD || 0)
       );
     }
     return 0;
   }, [values, setsCount]);
 
   // Generate SVG paths
-  const regions = useMemo(() => {
+  const { regions, basePaths } = useMemo(() => {
     if (setsCount === 2) {
-      return get2SetVennPaths(
-        svgWidth,
-        svgHeight,
-        radius,
-        spacing ?? 0.55,
-        values as Venn2Data,
-        regionLabels
-      );
+      return {
+        regions: get2SetVennPaths(
+          svgWidth,
+          svgHeight,
+          radius,
+          spacing ?? 0.55,
+          values as Venn2Data,
+          regionLabels
+        ),
+        basePaths: {},
+      };
     }
     if (setsCount === 3) {
-      return get3SetVennPaths(
+      return {
+        regions: get3SetVennPaths(
+          svgWidth,
+          svgHeight,
+          radius,
+          spacing ?? 0.5,
+          values as Venn3Data,
+          regionLabels
+        ),
+        basePaths: {},
+      };
+    }
+    if (setsCount === 4) {
+      return get4SetVennPaths(
         svgWidth,
         svgHeight,
-        radius,
-        spacing ?? 0.5,
-        values as Venn3Data,
+        values,
         regionLabels
       );
     }
-    return [];
+    return { regions: [], basePaths: {} };
   }, [setsCount, svgWidth, svgHeight, radius, spacing, values, regionLabels]);
 
   const hoveredRegionInfo = useMemo((): VennRegionInfo | null => {
@@ -153,7 +173,7 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
           <strong>{setsCount}-set</strong> Venn diagrams are not currently supported.
         </p>
         <p className="react-venn-unsupported-sub">
-          Only <strong>2-set</strong> and <strong>3-set</strong> diagrams are available.
+          Only <strong>2-set</strong>, <strong>3-set</strong>, and <strong>4-set</strong> diagrams are available.
         </p>
       </div>
     );
@@ -238,15 +258,32 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
         width="100%"
         height="100%"
       >
+        {/* Defs for masks and clip paths (used for 4-set rendering) */}
+        {setsCount === 4 && (
+          <defs>
+            {['A', 'B', 'C', 'D'].map((id) => (
+              <React.Fragment key={`clips-${id}`}>
+                <clipPath id={`clip-base-${id}`}>
+                  <path d={basePaths[id]} />
+                </clipPath>
+                <clipPath id={`not-${id}`}>
+                  <path d={`M -1000 -1000 H 3000 V 3000 H -1000 Z ${basePaths[id]}`} clipRule="evenodd" />
+                </clipPath>
+              </React.Fragment>
+            ))}
+          </defs>
+        )}
+
         {/* Region filled paths */}
         {regions.map((region) => {
           const color = getRegionColor(region.id);
           const isHovered = hoveredRegion?.id === region.id;
+          
+          const pathD = region.isMasked && region.baseId ? basePaths[region.baseId] : region.path;
 
-          return (
+          let element = (
             <path
-              key={region.id}
-              d={region.path}
+              d={pathD}
               fill={color}
               fillOpacity={isHovered ? hoverOpacity : fillOpacity}
               stroke={isHovered ? effectiveHoverStroke : effectiveStroke}
@@ -258,6 +295,25 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
               onMouseMove={handleMouseMove}
               onClick={() => handleClick(region)}
             />
+          );
+
+          if (region.isMasked) {
+            if (region.clipIds) {
+              region.clipIds.forEach(clipId => {
+                element = <g key={`clip-${clipId}`} clipPath={`url(#clip-base-${clipId})`}>{element}</g>;
+              });
+            }
+            if (region.maskIds) {
+              region.maskIds.forEach(maskId => {
+                element = <g key={`mask-${maskId}`} clipPath={`url(#not-${maskId})`}>{element}</g>;
+              });
+            }
+          }
+
+          return (
+            <React.Fragment key={region.id}>
+              {element}
+            </React.Fragment>
           );
         })}
 

@@ -18,6 +18,25 @@ export type Venn3Data = {
   ABC: number;
 };
 
+/** Internal region values keyed by region id (e.g. A, AB, ABCD). */
+export type Venn4Data = {
+  A: number;
+  B: number;
+  C: number;
+  D: number;
+  AB: number;
+  AC: number;
+  AD: number;
+  BC: number;
+  BD: number;
+  CD: number;
+  ABC: number;
+  ABD: number;
+  ACD: number;
+  BCD: number;
+  ABCD: number;
+};
+
 /**
  * A single Venn diagram region.
  * `name` is the display label; `sets` identifies which set(s) the region belongs to.
@@ -33,10 +52,19 @@ export interface VennTheme {
   A?: string;
   B?: string;
   C?: string;
+  D?: string;
   AB?: string;
+  AC?: string;
+  AD?: string;
   BC?: string;
+  BD?: string;
   CA?: string;
+  CD?: string;
   ABC?: string;
+  ABD?: string;
+  ACD?: string;
+  BCD?: string;
+  ABCD?: string;
 
   // Hover & stroke colors
   stroke?: string;
@@ -56,7 +84,7 @@ export interface VennTheme {
  * All values must be valid hex color strings (e.g. "#7c3aed").
  */
 export type VennColors = Partial<
-  Record<'A' | 'B' | 'C' | 'AB' | 'BC' | 'CA' | 'ABC', string>
+  Record<'A' | 'B' | 'C' | 'D' | 'AB' | 'AC' | 'AD' | 'BC' | 'BD' | 'CA' | 'CD' | 'ABC' | 'ABD' | 'ACD' | 'BCD' | 'ABCD', string>
 >;
 
 export interface VennRegionInfo {
@@ -70,11 +98,11 @@ export interface VennRegionInfo {
 export interface VennDiagramProps {
   /**
    * Number of sets to display.
-   * Currently only 2 and 3 are supported.
+   * Currently 2, 3, and 4 are supported.
    * Passing any other value will render a "not supported" message.
    * @default 2
    */
-  setsCount?: 2 | 3 | number;
+  setsCount?: 2 | 3 | 4 | number;
 
   /**
    * Region data as an array of items. Each item's `name` is the display label,

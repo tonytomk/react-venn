@@ -1,10 +1,10 @@
 # react-venn
 
-An interactive, beautiful React Venn diagram component supporting 2-set and 3-set diagrams.
+An interactive, beautiful React Venn diagram component supporting 2-set, 3-set, and 4-set diagrams.
 
 ## Features
 
-- **2-Set & 3-Set Support**: Seamlessly render Venn diagrams for two or three sets.
+- **2-Set, 3-Set & 4-Set Support**: Seamlessly render Venn diagrams for up to four sets.
 - **Interactive**: Hover and click interactions out of the box with built-in tooltips.
 - **Customizable**: Beautiful built-in themes, per-region color overrides, spacing, and styling options.
 - **Animated**: Smooth animations when data or layout changes.
@@ -55,7 +55,7 @@ export default function App() {
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `setsCount` | `2 \| 3` | `2` | Number of sets in the diagram. |
+| `setsCount` | `2 \| 3 \| 4` | `2` | Number of sets in the diagram. |
 | `data` | `VennDataItem[]` | `[]` | Array of data items. A `VennDataItem` expects `name`, `sets` (array of strings like `['A']` or `['A', 'B']`), and `value`. |
 | `theme` | `ThemePresetName` | `'classic'` | The color theme (`classic`, `pastel`, `dark`, `sunset`, `emerald`). |
 | `colors` | `VennColors` | `undefined` | Optional per-region color overrides. |

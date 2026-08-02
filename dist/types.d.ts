@@ -15,6 +15,24 @@ export type Venn3Data = {
     CA: number;
     ABC: number;
 };
+/** Internal region values keyed by region id (e.g. A, AB, ABCD). */
+export type Venn4Data = {
+    A: number;
+    B: number;
+    C: number;
+    D: number;
+    AB: number;
+    AC: number;
+    AD: number;
+    BC: number;
+    BD: number;
+    CD: number;
+    ABC: number;
+    ABD: number;
+    ACD: number;
+    BCD: number;
+    ABCD: number;
+};
 /**
  * A single Venn diagram region.
  * `name` is the display label; `sets` identifies which set(s) the region belongs to.
@@ -28,10 +46,19 @@ export interface VennTheme {
     A?: string;
     B?: string;
     C?: string;
+    D?: string;
     AB?: string;
+    AC?: string;
+    AD?: string;
     BC?: string;
+    BD?: string;
     CA?: string;
+    CD?: string;
     ABC?: string;
+    ABD?: string;
+    ACD?: string;
+    BCD?: string;
+    ABCD?: string;
     stroke?: string;
     hoverStroke?: string;
     text?: string;
@@ -45,7 +72,7 @@ export interface VennTheme {
  * Merged on top of the active theme — only specify the regions you want to change.
  * All values must be valid hex color strings (e.g. "#7c3aed").
  */
-export type VennColors = Partial<Record<'A' | 'B' | 'C' | 'AB' | 'BC' | 'CA' | 'ABC', string>>;
+export type VennColors = Partial<Record<'A' | 'B' | 'C' | 'D' | 'AB' | 'AC' | 'AD' | 'BC' | 'BD' | 'CA' | 'CD' | 'ABC' | 'ABD' | 'ACD' | 'BCD' | 'ABCD', string>>;
 export interface VennRegionInfo {
     id: string;
     label: string;
@@ -56,11 +83,11 @@ export interface VennRegionInfo {
 export interface VennDiagramProps {
     /**
      * Number of sets to display.
-     * Currently only 2 and 3 are supported.
+     * Currently 2, 3, and 4 are supported.
      * Passing any other value will render a "not supported" message.
      * @default 2
      */
-    setsCount?: 2 | 3 | number;
+    setsCount?: 2 | 3 | 4 | number;
     /**
      * Region data as an array of items. Each item's `name` is the display label,
      * `sets` identifies the region (e.g. `['A']`, `['A', 'B']`), and `value` is the count.
