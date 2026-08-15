@@ -33,6 +33,40 @@ export type Venn4Data = {
     BCD: number;
     ABCD: number;
 };
+/** Internal region values keyed by region id (e.g. A, AB, ABCDE). */
+export type Venn5Data = {
+    A: number;
+    B: number;
+    C: number;
+    D: number;
+    E: number;
+    AB: number;
+    AC: number;
+    AD: number;
+    AE: number;
+    BC: number;
+    BD: number;
+    BE: number;
+    CD: number;
+    CE: number;
+    DE: number;
+    ABC: number;
+    ABD: number;
+    ABE: number;
+    ACD: number;
+    ACE: number;
+    ADE: number;
+    BCD: number;
+    BCE: number;
+    BDE: number;
+    CDE: number;
+    ABCD: number;
+    ABCE: number;
+    ABDE: number;
+    ACDE: number;
+    BCDE: number;
+    ABCDE: number;
+};
 /**
  * A single Venn diagram region.
  * `name` is the display label; `sets` identifies which set(s) the region belongs to.
@@ -47,18 +81,34 @@ export interface VennTheme {
     B?: string;
     C?: string;
     D?: string;
+    E?: string;
     AB?: string;
     AC?: string;
     AD?: string;
+    AE?: string;
     BC?: string;
     BD?: string;
+    BE?: string;
     CA?: string;
     CD?: string;
+    CE?: string;
+    DE?: string;
     ABC?: string;
     ABD?: string;
+    ABE?: string;
     ACD?: string;
+    ACE?: string;
+    ADE?: string;
     BCD?: string;
+    BCE?: string;
+    BDE?: string;
+    CDE?: string;
     ABCD?: string;
+    ABCE?: string;
+    ABDE?: string;
+    ACDE?: string;
+    BCDE?: string;
+    ABCDE?: string;
     stroke?: string;
     hoverStroke?: string;
     text?: string;
@@ -72,7 +122,7 @@ export interface VennTheme {
  * Merged on top of the active theme — only specify the regions you want to change.
  * All values must be valid hex color strings (e.g. "#7c3aed").
  */
-export type VennColors = Partial<Record<'A' | 'B' | 'C' | 'D' | 'AB' | 'AC' | 'AD' | 'BC' | 'BD' | 'CA' | 'CD' | 'ABC' | 'ABD' | 'ACD' | 'BCD' | 'ABCD', string>>;
+export type VennColors = Partial<Record<'A' | 'B' | 'C' | 'D' | 'E' | 'AB' | 'AC' | 'AD' | 'AE' | 'BC' | 'BD' | 'BE' | 'CA' | 'CD' | 'CE' | 'DE' | 'ABC' | 'ABD' | 'ABE' | 'ACD' | 'ACE' | 'ADE' | 'BCD' | 'BCE' | 'BDE' | 'CDE' | 'ABCD' | 'ABCE' | 'ABDE' | 'ACDE' | 'BCDE' | 'ABCDE', string>>;
 export interface VennRegionInfo {
     id: string;
     label: string;
@@ -83,11 +133,11 @@ export interface VennRegionInfo {
 export interface VennDiagramProps {
     /**
      * Number of sets to display.
-     * Currently 2, 3, and 4 are supported.
+     * Currently 2, 3, 4, and 5 are supported.
      * Passing any other value will render a "not supported" message.
      * @default 2
      */
-    setsCount?: 2 | 3 | 4 | number;
+    setsCount?: 2 | 3 | 4 | 5 | number;
     /**
      * Region data as an array of items. Each item's `name` is the display label,
      * `sets` identifies the region (e.g. `['A']`, `['A', 'B']`), and `value` is the count.

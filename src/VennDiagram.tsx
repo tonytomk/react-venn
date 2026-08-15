@@ -5,11 +5,13 @@ import {
   Venn2Data,
   Venn3Data,
   Venn4Data,
+  Venn5Data,
 } from './types';
 import {
   get2SetVennPaths,
-  get3SetVennPaths,
+  get3SetVennMaskedPaths,
   get4SetVennPaths,
+  get5SetVennPaths,
   resolveTheme,
   parseVennDataItems,
   RegionPath,
@@ -48,7 +50,7 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const resolvedTheme = useMemo(() => resolveTheme(theme), [theme]);
-  const isSupported = setsCount === 2 || setsCount === 3 || setsCount === 4;
+  const isSupported = setsCount === 2 || setsCount === 3 || setsCount === 4 || setsCount === 5;
 
   // Track hover state for tooltips
   const [hoveredRegion, setHoveredRegion] = useState<RegionPath | null>(null);
@@ -57,7 +59,7 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
   // Parse array data into internal values and region labels
   const { values, regionLabels } = useMemo(() => {
     if (isSupported) {
-      return parseVennDataItems(data, setsCount as 2 | 3 | 4);
+      return parseVennDataItems(data, setsCount as 2 | 3 | 4 | 5);
     }
     return { values: { A: 0, B: 0, AB: 0 } as Venn2Data, regionLabels: {} };
   }, [data, setsCount, isSupported]);
@@ -86,6 +88,15 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
         (d.ABC || 0) + (d.ABD || 0) + (d.ACD || 0) + (d.BCD || 0) +
         (d.ABCD || 0)
       );
+    } else if (setsCount === 5) {
+      const d = values as Venn5Data;
+      return (
+        (d.A || 0) + (d.B || 0) + (d.C || 0) + (d.D || 0) + (d.E || 0) +
+        (d.AB || 0) + (d.AC || 0) + (d.AD || 0) + (d.AE || 0) + (d.BC || 0) + (d.BD || 0) + (d.BE || 0) + (d.CD || 0) + (d.CE || 0) + (d.DE || 0) +
+        (d.ABC || 0) + (d.ABD || 0) + (d.ABE || 0) + (d.ACD || 0) + (d.ACE || 0) + (d.ADE || 0) + (d.BCD || 0) + (d.BCE || 0) + (d.BDE || 0) + (d.CDE || 0) +
+        (d.ABCD || 0) + (d.ABCE || 0) + (d.ABDE || 0) + (d.ACDE || 0) + (d.BCDE || 0) +
+        (d.ABCDE || 0)
+      );
     }
     return 0;
   }, [values, setsCount]);
@@ -106,17 +117,14 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
       };
     }
     if (setsCount === 3) {
-      return {
-        regions: get3SetVennPaths(
-          svgWidth,
-          svgHeight,
-          radius,
-          spacing ?? 0.5,
-          values as Venn3Data,
-          regionLabels
-        ),
-        basePaths: {},
-      };
+      return get3SetVennMaskedPaths(
+        svgWidth,
+        svgHeight,
+        radius,
+        spacing ?? 0.5,
+        values as Venn3Data,
+        regionLabels
+      );
     }
     if (setsCount === 4) {
       return get4SetVennPaths(
@@ -126,28 +134,62 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
         regionLabels
       );
     }
+    if (setsCount === 5) {
+      return get5SetVennPaths(
+        svgWidth,
+        svgHeight,
+        values,
+        regionLabels
+      );
+    }
     return { regions: [], basePaths: {} };
   }, [setsCount, svgWidth, svgHeight, radius, spacing, values, regionLabels]);
+
+  /** Resolve a fill colour from overrides, the selected theme, or set blends. */
+  const getRegionColor = (id: string): string => {
+    const override = colors?.[id as keyof typeof colors];
+    if (override) return override;
+
+    const sets = id.split('');
+    const themeColor = resolvedTheme[id as keyof typeof resolvedTheme];
+    if (themeColor) return themeColor as string;
+
+    if (sets.length > 1) {
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let valid = 0;
+
+      sets.forEach((set) => {
+        const color = colors?.[set as keyof typeof colors]
+          ?? resolvedTheme[set as keyof typeof resolvedTheme] as string;
+        if (color?.startsWith('#') && color.length === 7) {
+          r += parseInt(color.slice(1, 3), 16);
+          g += parseInt(color.slice(3, 5), 16);
+          b += parseInt(color.slice(5, 7), 16);
+          valid++;
+        }
+      });
+
+      if (valid > 0) {
+        return `rgb(${Math.round(r / valid)}, ${Math.round(g / valid)}, ${Math.round(b / valid)})`;
+      }
+    }
+
+    return '#cbd5e1';
+  };
 
   const hoveredRegionInfo = useMemo((): VennRegionInfo | null => {
     if (!hoveredRegion || !isSupported) return null;
     const pct = totalValue > 0 ? (hoveredRegion.value / totalValue) * 100 : 0;
-    const id = hoveredRegion.id;
-    let color = '#cbd5e1';
-    if (colors) {
-      const override = colors[id as keyof typeof colors];
-      if (override) color = override;
-    } else {
-      color = (resolvedTheme[id as keyof typeof resolvedTheme] as string) || '#cbd5e1';
-    }
     return {
-      id,
+      id: hoveredRegion.id,
       label: hoveredRegion.label,
       value: hoveredRegion.value,
       percentage: Math.round(pct * 10) / 10,
-      color,
+      color: getRegionColor(hoveredRegion.id),
     };
-  }, [hoveredRegion, totalValue, resolvedTheme, colors, isSupported]);
+  }, [hoveredRegion, totalValue, isSupported, getRegionColor]);
 
   // Unsupported sets count — render graceful fallback
   if (!isSupported) {
@@ -173,7 +215,7 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
           <strong>{setsCount}-set</strong> Venn diagrams are not currently supported.
         </p>
         <p className="react-venn-unsupported-sub">
-          Only <strong>2-set</strong>, <strong>3-set</strong>, and <strong>4-set</strong> diagrams are available.
+          Only <strong>2-set</strong>, <strong>3-set</strong>, <strong>4-set</strong>, and <strong>5-set</strong> diagrams are available.
         </p>
       </div>
     );
@@ -182,21 +224,6 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
   // Effective stroke colours (prop shorthand wins over theme)
   const effectiveStroke = strokeColor ?? resolvedTheme.stroke ?? '#ffffff';
   const effectiveHoverStroke = hoverStrokeColor ?? resolvedTheme.hoverStroke ?? '#1e293b';
-
-  /**
-   * Resolve fill colour for a region:
-   * 1. Per-region `colors` override (hex)
-   * 2. Active theme color
-   * 3. Fallback slate
-   */
-  const getRegionColor = (id: string): string => {
-    if (colors) {
-      const override = colors[id as keyof typeof colors];
-      if (override) return override;
-    }
-    const colorKey = id as keyof typeof resolvedTheme;
-    return (resolvedTheme[colorKey] as string) || '#cbd5e1';
-  };
 
   // Format a value for display
   const formatValue = (value: number, id: string): string => {
@@ -258,10 +285,10 @@ export const VennDiagram: React.FC<VennDiagramProps> = ({
         width="100%"
         height="100%"
       >
-        {/* Defs for masks and clip paths (used for 4-set rendering) */}
-        {setsCount === 4 && (
+        {/* Defs for masks and clip paths used by multi-set regions. */}
+        {(setsCount === 3 || setsCount === 4 || setsCount === 5) && (
           <defs>
-            {['A', 'B', 'C', 'D'].map((id) => (
+            {(setsCount === 5 ? ['A', 'B', 'C', 'D', 'E'] : setsCount === 4 ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C']).map((id) => (
               <React.Fragment key={`clips-${id}`}>
                 <clipPath id={`clip-base-${id}`}>
                   <path d={basePaths[id]} />

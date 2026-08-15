@@ -34,6 +34,14 @@ const REGION_IDS_4 = [
   'ABCD'
 ] as const;
 
+const REGION_IDS_5 = [
+  'A', 'B', 'C', 'D', 'E',
+  'AB', 'AC', 'AD', 'AE', 'BC', 'BD', 'BE', 'CD', 'CE', 'DE',
+  'ABC', 'ABD', 'ABE', 'ACD', 'ACE', 'ADE', 'BCD', 'BCE', 'BDE', 'CDE',
+  'ABCD', 'ABCE', 'ABDE', 'ACDE', 'BCDE',
+  'ABCDE'
+] as const;
+
 const DEFAULT_LABELS_2: Record<(typeof REGION_IDS_2)[number], string> = {
   A: 'Set A',
   B: 'Set B',
@@ -57,6 +65,17 @@ const DEFAULT_LABELS_4: Record<(typeof REGION_IDS_4)[number], string> = {
   ABCD: 'A & B & C & D',
 };
 
+const DEFAULT_LABELS_5: Record<(typeof REGION_IDS_5)[number], string> = {
+  A: 'Set A', B: 'Set B', C: 'Set C', D: 'Set D', E: 'Set E',
+  AB: 'A & B', AC: 'A & C', AD: 'A & D', AE: 'A & E',
+  BC: 'B & C', BD: 'B & D', BE: 'B & E',
+  CD: 'C & D', CE: 'C & E', DE: 'D & E',
+  ABC: 'A & B & C', ABD: 'A & B & D', ABE: 'A & B & E', ACD: 'A & C & D', ACE: 'A & C & E', ADE: 'A & D & E',
+  BCD: 'B & C & D', BCE: 'B & C & E', BDE: 'B & D & E', CDE: 'C & D & E',
+  ABCD: 'A & B & C & D', ABCE: 'A & B & C & E', ABDE: 'A & B & D & E', ACDE: 'A & C & D & E', BCDE: 'B & C & D & E',
+  ABCDE: 'A & B & C & D & E',
+};
+
 /**
  * Converts a sets array to a region id (e.g. ['A', 'B'] → 'AB').
  */
@@ -69,25 +88,36 @@ export function setsToRegionId(sets: string[]): string {
  */
 export function parseVennDataItems(
   items: VennDataItem[],
-  setsCount: 2 | 3 | 4
+  setsCount: 2 | 3 | 4 | 5
 ): { values: any; regionLabels: Record<string, string> } {
-  const validRegions = setsCount === 2 ? REGION_IDS_2 : setsCount === 3 ? REGION_IDS_3 : REGION_IDS_4;
+  const validRegions = setsCount === 2 ? REGION_IDS_2 : setsCount === 3 ? REGION_IDS_3 : setsCount === 4 ? REGION_IDS_4 : REGION_IDS_5;
   let values: any;
   if (setsCount === 2) {
     values = { A: 0, B: 0, AB: 0 };
   } else if (setsCount === 3) {
     values = { A: 0, B: 0, C: 0, AB: 0, BC: 0, CA: 0, ABC: 0 };
-  } else {
+  } else if (setsCount === 4) {
     values = {
       A: 0, B: 0, C: 0, D: 0,
       AB: 0, AC: 0, AD: 0, BC: 0, BD: 0, CD: 0,
       ABC: 0, ABD: 0, ACD: 0, BCD: 0, ABCD: 0
     };
+  } else {
+    values = {
+      A: 0, B: 0, C: 0, D: 0, E: 0,
+      AB: 0, AC: 0, AD: 0, AE: 0, BC: 0, BD: 0, BE: 0, CD: 0, CE: 0, DE: 0,
+      ABC: 0, ABD: 0, ABE: 0, ACD: 0, ACE: 0, ADE: 0, BCD: 0, BCE: 0, BDE: 0, CDE: 0,
+      ABCD: 0, ABCE: 0, ABDE: 0, ACDE: 0, BCDE: 0,
+      ABCDE: 0
+    };
   }
   const regionLabels: Record<string, string> = {};
 
   for (const item of items) {
-    const id = setsToRegionId(item.sets);
+    let id = setsToRegionId(item.sets);
+    // The 3-set public region key is historically `CA`, while sorting the
+    // input set names produces `AC`.
+    if (setsCount === 3 && id === 'AC') id = 'CA';
     if ((validRegions as readonly string[]).includes(id)) {
       (values as Record<string, number>)[id] = item.value;
       regionLabels[id] = item.name;
@@ -109,10 +139,12 @@ export const THEMES: Record<string, VennTheme> = {
     A: '#3b82f6', // blue
     B: '#ef4444', // red
     C: '#eab308', // yellow
+    D: '#a855f7', // purple
+    E: '#14b8a6', // teal
     AB: '#8b5cf6', // violet
     BC: '#f97316', // orange
     CA: '#10b981', // emerald
-    ABC: '#4b5563', // slate gray
+    ABC: '#a16207', // warm amber for the three-way overlap
     stroke: '#ffffff',
     hoverStroke: '#1e293b',
     text: '#1e293b',
@@ -314,7 +346,7 @@ export function get3SetVennPaths(
   // dCtr is distance from triangle center to each circle center
   const dCtr = r * spacingFactor;
 
-  // Let circle centers form an equilateral triangle pointing upwards
+  // Let circle centers form an equilateral triangle pointing upwards.
   const cA: Circle = { x: cx, y: cy - dCtr, r };
   const cB: Circle = { x: cx - dCtr * Math.cos(Math.PI / 6), y: cy + dCtr * Math.sin(Math.PI / 6), r };
   const cC: Circle = { x: cx + dCtr * Math.cos(Math.PI / 6), y: cy + dCtr * Math.sin(Math.PI / 6), r };
@@ -340,26 +372,21 @@ export function get3SetVennPaths(
   const pathB = `M ${iBC_out.x} ${iBC_out.y} A ${r} ${r} 0 1 1 ${iAB_out.x} ${iAB_out.y} A ${r} ${r} 0 0 0 ${iCA_in.x} ${iCA_in.y} A ${r} ${r} 0 0 0 ${iBC_out.x} ${iBC_out.y}`;
   const pathC = `M ${iCA_out.x} ${iCA_out.y} A ${r} ${r} 0 1 1 ${iBC_out.x} ${iBC_out.y} A ${r} ${r} 0 0 0 ${iAB_in.x} ${iAB_in.y} A ${r} ${r} 0 0 0 ${iCA_out.x} ${iCA_out.y}`;
 
-  // Dynamic positioning for labels
-  // Single sets lie along vectors from (cx, cy) through the circle centers
-  // We place labels about 0.9 * radius away from the center of the diagram
+  // Label placement centered in the original upward-pointing layout.
   const singleDist = dCtr * 1.5 + r * 0.2;
   const posA: Point = { x: cx, y: cy - singleDist };
-  
-  // Angle for B is 150 deg (left/down)
   const posB: Point = {
     x: cx - singleDist * Math.cos(Math.PI / 6),
     y: cy + singleDist * Math.sin(Math.PI / 6),
   };
-  
-  // Angle for C is 30 deg (right/down)
   const posC: Point = {
     x: cx + singleDist * Math.cos(Math.PI / 6),
     y: cy + singleDist * Math.sin(Math.PI / 6),
   };
 
-  // Dual intersections lie along the opposite directions of the three centers
-  const dualDist = dCtr * 0.7;
+  // Pair intersections are narrow outer lenses, so their visual centroids sit
+  // farther from the diagram center than the circle-center offsets.
+  const dualDist = dCtr * 1.43;
   const posBC: Point = { x: cx, y: cy + dualDist };
   const posCA: Point = {
     x: cx + dualDist * Math.cos(Math.PI / 6),
@@ -382,6 +409,52 @@ export function get3SetVennPaths(
     { id: 'CA', path: pathCA, labelPosition: posCA, label: resolveRegionLabel('CA', regionLabels, DEFAULT_LABELS_3), value: data.CA },
     { id: 'ABC', path: pathABC, labelPosition: posABC, label: resolveRegionLabel('ABC', regionLabels, DEFAULT_LABELS_3), value: data.ABC },
   ];
+}
+
+/**
+ * Generate 3-set regions with SVG clip paths. Unlike hand-built path segments,
+ * this partitions the three circles without leaving unpainted gaps between
+ * adjacent intersections.
+ */
+export function get3SetVennMaskedPaths(
+  width: number,
+  height: number,
+  customRadius?: number,
+  spacingFactor = 0.5,
+  data: Venn3Data = { A: 0, B: 0, C: 0, AB: 0, BC: 0, CA: 0, ABC: 0 },
+  regionLabels: Record<string, string> = {}
+): { regions: RegionPath[]; basePaths: Record<string, string> } {
+  const cx = width / 2;
+  const cy = height / 2;
+  const r = customRadius || Math.min(width, height) * 0.25;
+  const dCtr = r * spacingFactor;
+  const circles: Record<string, Circle> = {
+    A: { x: cx, y: cy - dCtr, r },
+    B: { x: cx - dCtr * Math.cos(Math.PI / 6), y: cy + dCtr * Math.sin(Math.PI / 6), r },
+    C: { x: cx + dCtr * Math.cos(Math.PI / 6), y: cy + dCtr * Math.sin(Math.PI / 6), r },
+  };
+  const circlePath = (circle: Circle) =>
+    `M ${circle.x - circle.r} ${circle.y} A ${circle.r} ${circle.r} 0 1 0 ${circle.x + circle.r} ${circle.y} A ${circle.r} ${circle.r} 0 1 0 ${circle.x - circle.r} ${circle.y}`;
+  const basePaths = Object.fromEntries(
+    Object.entries(circles).map(([id, circle]) => [id, circlePath(circle)])
+  );
+  const allSets = ['A', 'B', 'C'];
+
+  return {
+    basePaths,
+    regions: get3SetVennPaths(width, height, customRadius, spacingFactor, data, regionLabels)
+      .map((region) => {
+        const sets = region.id.split('');
+        return {
+          ...region,
+          path: '',
+          isMasked: true,
+          baseId: sets[0],
+          clipIds: sets.slice(1),
+          maskIds: allSets.filter((set) => !sets.includes(set)),
+        };
+      }),
+  };
 }
 
 /**
@@ -471,6 +544,132 @@ export function get4SetVennPaths(
       path: '',
       labelPosition: pos,
       label: resolveRegionLabel(id, regionLabels, DEFAULT_LABELS_4),
+      value: data[id] || 0,
+      isMasked: true,
+      baseId: setsIn[0],
+      clipIds: setsIn.slice(1),
+      maskIds: setsOut,
+    });
+  }
+
+  return { regions, basePaths };
+}
+
+/**
+ * Generate logical regions for a 5-set Venn Diagram using ellipses rotated symmetrically.
+ */
+export function get5SetVennPaths(
+  width: number,
+  height: number,
+  data: any = {},
+  regionLabels: Record<string, string> = {}
+): { regions: RegionPath[]; basePaths: Record<string, string> } {
+  const cx = width / 2;
+  const cy = height / 2;
+  const scale = Math.min(width, height) / 400;
+
+  // Parameters for 5 congruent ellipses forming a pentagram pattern
+  const rx = 150 * scale;
+  const ry = 80 * scale;
+  const d = 35 * scale;
+  // Add a slight counter-clockwise rotation to match the reference "turn towards little bit left"
+  const rotationOffset = -15; // distance of ellipse center from (cx, cy)
+
+  const basePaths: Record<string, string> = {};
+  const labels = ['A', 'B', 'C', 'D', 'E'];
+  const posMap: Record<string, Point> = {};
+
+  for (let i = 0; i < 5; i++) {
+    // Angle in radians (A starts at top: -90 deg or -PI/2)
+    const angleRad = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    const angleDeg = (-90 + i * 72);
+    // Ellipse center offset
+    const ecx = cx + d * Math.cos(angleRad);
+    const ecy = cy + d * Math.sin(angleRad);
+    
+    // Rotation of the ellipse is tangent to the radius vector (angleDeg + 90)
+    // Actually the standard 5 set ellipse diagram has the ellipse semi-major axis radial (angleDeg).
+    // Plus the rotationOffset to match the reference diagram's tilt.
+    basePaths[labels[i]] = getEllipsePath(ecx, ecy, rx, ry, angleDeg + rotationOffset);
+
+    // Approximate center of each single region for labels (further out)
+    const lblD = 150 * scale;
+    posMap[labels[i]] = {
+      x: cx + lblD * Math.cos(angleRad),
+      y: cy + lblD * Math.sin(angleRad),
+    };
+  }
+
+  // For 5 sets, there are 31 regions. We calculate angles based on unit vectors and use structural distances.
+  const getPosForRegion = (sets: string[]) => {
+    const exactPositions: Record<string, {dist: number, angleDeg: number}> = {
+      "A": { dist: 136.0, angleDeg: -100.6 },
+      "B": { dist: 136.1, angleDeg: -28.6 },
+      "AD": { dist: 101.3, angleDeg: -86.9 },
+      "AB": { dist: 107.9, angleDeg: -55.1 },
+      "ABD": { dist: 96.6, angleDeg: -65.0 },
+      "AE": { dist: 108.4, angleDeg: -127.6 },
+      "ADE": { dist: 87.8, angleDeg: -102.7 },
+      "E": { dist: 136.1, angleDeg: -172.6 },
+      "ABDE": { dist: 76.4, angleDeg: -59.4 },
+      "ACE": { dist: 96.6, angleDeg: -137.0 },
+      "ACDE": { dist: 76.4, angleDeg: -131.4 },
+      "ABCDE": { dist: 0.0, angleDeg: -147.2 },
+      "CE": { dist: 101.3, angleDeg: -159.0 },
+      "ABE": { dist: 87.7, angleDeg: -30.7 },
+      "BE": { dist: 101.4, angleDeg: -15.0 },
+      "ABCE": { dist: 76.4, angleDeg: 12.5 },
+      "CDE": { dist: 87.8, angleDeg: -174.9 },
+      "BCE": { dist: 96.6, angleDeg: 6.9 },
+      "BCDE": { dist: 76.3, angleDeg: 156.5 },
+      "DE": { dist: 107.8, angleDeg: 160.7 },
+      "BC": { dist: 107.8, angleDeg: 16.7 },
+      "BDE": { dist: 96.4, angleDeg: 150.9 },
+      "C": { dist: 136.0, angleDeg: 43.4 },
+      "ABC": { dist: 87.7, angleDeg: 41.5 },
+      "D": { dist: 136.0, angleDeg: 115.4 },
+      "AC": { dist: 101.3, angleDeg: 57.0 },
+      "BD": { dist: 101.4, angleDeg: 128.9 },
+      "ABCD": { dist: 76.4, angleDeg: 84.8 },
+      "BCD": { dist: 87.6, angleDeg: 113.7 },
+      "ACD": { dist: 96.5, angleDeg: 78.8 },
+      "CD": { dist: 107.8, angleDeg: 88.7 },
+    };
+
+    const id = [...sets].sort().join('');
+    const pos = exactPositions[id];
+    if (pos) {
+      let d = pos.dist;
+      // Adjust radially to prevent text overlapping across narrow region boundaries
+      if (sets.length === 4) {
+        d += 0; // Keep 4-sets exactly at their centroids
+      } else if (sets.length === 3) {
+        d += 12;  // Push 3-sets outwards
+      } else if (sets.length === 2) {
+        d += 20; // Push 2-sets further outwards
+      } else if (sets.length === 1) {
+        d += 25; // Push 1-sets furthest outwards
+      }
+
+      const angle = pos.angleDeg * Math.PI / 180;
+      return {
+        x: cx + d * scale * Math.cos(angle),
+        y: cy + d * scale * Math.sin(angle),
+      };
+    }
+    return { x: cx, y: cy };
+  };
+
+  const regions: RegionPath[] = [];
+  for (const id of REGION_IDS_5) {
+    const setsIn = id.split('');
+    const setsOut = labels.filter(s => !setsIn.includes(s));
+    
+    regions.push({
+      id,
+      path: '',
+      labelPosition: getPosForRegion(setsIn),
+      label: resolveRegionLabel(id, regionLabels, DEFAULT_LABELS_5),
       value: data[id] || 0,
       isMasked: true,
       baseId: setsIn[0],

@@ -26,7 +26,7 @@ export declare function setsToRegionId(sets: string[]): string;
 /**
  * Parses array-based Venn data into internal region values and label map.
  */
-export declare function parseVennDataItems(items: VennDataItem[], setsCount: 2 | 3 | 4): {
+export declare function parseVennDataItems(items: VennDataItem[], setsCount: 2 | 3 | 4 | 5): {
     values: any;
     regionLabels: Record<string, string>;
 };
@@ -55,6 +55,15 @@ export declare function get2SetVennPaths(width: number, height: number, customRa
  */
 export declare function get3SetVennPaths(width: number, height: number, customRadius?: number, spacingFactor?: number, data?: Venn3Data, regionLabels?: Record<string, string>): RegionPath[];
 /**
+ * Generate 3-set regions with SVG clip paths. Unlike hand-built path segments,
+ * this partitions the three circles without leaving unpainted gaps between
+ * adjacent intersections.
+ */
+export declare function get3SetVennMaskedPaths(width: number, height: number, customRadius?: number, spacingFactor?: number, data?: Venn3Data, regionLabels?: Record<string, string>): {
+    regions: RegionPath[];
+    basePaths: Record<string, string>;
+};
+/**
  * Returns a <path d="..."> string for a rotated ellipse.
  */
 export declare function getEllipsePath(cx: number, cy: number, rx: number, ry: number, rotDeg: number): string;
@@ -63,6 +72,13 @@ export declare function getEllipsePath(cx: number, cy: number, rx: number, ry: n
  * Paths are returned as empty; rendering relies on masking/clipping via isMasked property.
  */
 export declare function get4SetVennPaths(width: number, height: number, data?: any, regionLabels?: Record<string, string>): {
+    regions: RegionPath[];
+    basePaths: Record<string, string>;
+};
+/**
+ * Generate logical regions for a 5-set Venn Diagram using ellipses rotated symmetrically.
+ */
+export declare function get5SetVennPaths(width: number, height: number, data?: any, regionLabels?: Record<string, string>): {
     regions: RegionPath[];
     basePaths: Record<string, string>;
 };

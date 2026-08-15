@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { VennDiagram } from '../src/VennDiagram';
 import { VennDataItem } from '../src/types';
+import { get3SetVennPaths, parseVennDataItems } from '../src/utils';
 
 describe('VennDiagram Component', () => {
   const data2Set: VennDataItem[] = [
@@ -26,7 +27,7 @@ describe('VennDiagram Component', () => {
       <VennDiagram setsCount={2} data={data2Set} />
     );
 
-    const paths = container.querySelectorAll('path');
+    const paths = container.querySelectorAll('path.react-venn-region');
     expect(paths).toHaveLength(3);
 
     expect(screen.getByText('React')).toBeInTheDocument();
@@ -43,7 +44,7 @@ describe('VennDiagram Component', () => {
       <VennDiagram setsCount={3} data={data3Set} />
     );
 
-    const paths = container.querySelectorAll('path');
+    const paths = container.querySelectorAll('path.react-venn-region');
     expect(paths).toHaveLength(7);
 
     expect(screen.getByText('React')).toBeInTheDocument();
@@ -55,6 +56,26 @@ describe('VennDiagram Component', () => {
     expect(screen.getByText('10')).toBeInTheDocument();
     expect(screen.getByText('12')).toBeInTheDocument();
     expect(screen.getByText('1')).toBeInTheDocument();
+  });
+
+  it('uses an amber center and centered positions for 3-set regions', () => {
+    const { container } = render(<VennDiagram setsCount={3} data={data3Set} />);
+    const paths = container.querySelectorAll('path.react-venn-region');
+    expect(paths[6]).toHaveAttribute('fill', '#a16207');
+
+    const regions = get3SetVennPaths(400, 400);
+    const byId = Object.fromEntries(regions.map(region => [region.id, region]));
+    expect(byId.A.labelPosition.y).toBeLessThan(byId.ABC.labelPosition.y);
+    expect(byId.B.labelPosition.x).toBeLessThan(byId.ABC.labelPosition.x);
+    expect(byId.C.labelPosition.x).toBeGreaterThan(byId.ABC.labelPosition.x);
+    expect(byId.AB.labelPosition.y).toBeLessThan(byId.ABC.labelPosition.y);
+    expect(byId.CA.labelPosition.x).toBeGreaterThan(byId.ABC.labelPosition.x);
+    expect(byId.BC.labelPosition.y).toBeGreaterThan(byId.ABC.labelPosition.y);
+  });
+
+  it('maps A/C data to the 3-set CA region', () => {
+    const { values } = parseVennDataItems(data3Set, 3);
+    expect(values.CA).toBe(2);
   });
 
   it('triggers onRegionClick callback when clicking a region path', () => {
@@ -121,5 +142,20 @@ describe('VennDiagram Component', () => {
     expect(screen.queryByText('React')).not.toBeInTheDocument();
     expect(screen.queryByText('TypeScript')).not.toBeInTheDocument();
     expect(screen.queryByText('15')).not.toBeInTheDocument();
+  });
+
+  it('accepts five-set color overrides', () => {
+    const data5Set: VennDataItem[] = [
+      { name: 'A', sets: ['A'], value: 1 },
+      { name: 'A & C', sets: ['A', 'C'], value: 2 },
+    ];
+    const { container } = render(
+      <VennDiagram setsCount={5} data={data5Set} colors={{ A: '#123456', AC: '#abcdef' }} />
+    );
+
+    const paths = container.querySelectorAll('path.react-venn-region');
+    expect(paths).toHaveLength(31);
+    expect(paths[0]).toHaveAttribute('fill', '#123456');
+    expect(paths[6]).toHaveAttribute('fill', '#abcdef');
   });
 });

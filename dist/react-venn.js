@@ -1,5 +1,5 @@
-import de, { useRef as De, useMemo as ne, useState as $e } from "react";
-var se = { exports: {} }, ae = {};
+import he, { useRef as Pe, useMemo as oe, useState as $e } from "react";
+var ue = { exports: {} }, le = {};
 /**
  * @license React
  * react-jsx-runtime.production.js
@@ -9,29 +9,29 @@ var se = { exports: {} }, ae = {};
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var xe;
+var De;
 function je() {
-  if (xe) return ae;
-  xe = 1;
-  var e = Symbol.for("react.transitional.element"), c = Symbol.for("react.fragment");
-  function f(i, a, o) {
+  if (De) return le;
+  De = 1;
+  var e = Symbol.for("react.transitional.element"), i = Symbol.for("react.fragment");
+  function A(u, a, o) {
     var s = null;
     if (o !== void 0 && (s = "" + o), a.key !== void 0 && (s = "" + a.key), "key" in a) {
       o = {};
-      for (var h in a)
-        h !== "key" && (o[h] = a[h]);
+      for (var d in a)
+        d !== "key" && (o[d] = a[d]);
     } else o = a;
     return a = o.ref, {
       $$typeof: e,
-      type: i,
+      type: u,
       key: s,
       ref: a !== void 0 ? a : null,
       props: o
     };
   }
-  return ae.Fragment = c, ae.jsx = f, ae.jsxs = f, ae;
+  return le.Fragment = i, le.jsx = A, le.jsxs = A, le;
 }
-var oe = {};
+var ie = {};
 /**
  * @license React
  * react-jsx-runtime.development.js
@@ -41,167 +41,167 @@ var oe = {};
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var ve;
+var xe;
 function Te() {
-  return ve || (ve = 1, process.env.NODE_ENV !== "production" && (function() {
-    function e(t) {
-      if (t == null) return null;
-      if (typeof t == "function")
-        return t.$$typeof === Q ? null : t.displayName || t.name || null;
-      if (typeof t == "string") return t;
-      switch (t) {
-        case p:
+  return xe || (xe = 1, process.env.NODE_ENV !== "production" && (function() {
+    function e(n) {
+      if (n == null) return null;
+      if (typeof n == "function")
+        return n.$$typeof === ee ? null : n.displayName || n.name || null;
+      if (typeof n == "string") return n;
+      switch (n) {
+        case x:
           return "Fragment";
-        case _:
+        case y:
           return "Profiler";
-        case S:
+        case v:
           return "StrictMode";
-        case H:
+        case Z:
           return "Suspense";
-        case X:
+        case Q:
           return "SuspenseList";
-        case w:
+        case F:
           return "Activity";
       }
-      if (typeof t == "object")
-        switch (typeof t.tag == "number" && console.error(
+      if (typeof n == "object")
+        switch (typeof n.tag == "number" && console.error(
           "Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."
-        ), t.$$typeof) {
-          case x:
+        ), n.$$typeof) {
+          case c:
             return "Portal";
-          case L:
-            return t.displayName || "Context";
-          case U:
-            return (t._context.displayName || "Context") + ".Consumer";
-          case P:
-            var u = t.render;
-            return t = t.displayName, t || (t = u.displayName || u.name || "", t = t !== "" ? "ForwardRef(" + t + ")" : "ForwardRef"), t;
-          case Z:
-            return u = t.displayName || null, u !== null ? u : e(t.type) || "Memo";
           case O:
-            u = t._payload, t = t._init;
+            return n.displayName || "Context";
+          case k:
+            return (n._context.displayName || "Context") + ".Consumer";
+          case N:
+            var B = n.render;
+            return n = n.displayName, n || (n = B.displayName || B.name || "", n = n !== "" ? "ForwardRef(" + n + ")" : "ForwardRef"), n;
+          case K:
+            return B = n.displayName || null, B !== null ? B : e(n.type) || "Memo";
+          case V:
+            B = n._payload, n = n._init;
             try {
-              return e(t(u));
+              return e(n(B));
             } catch {
             }
         }
       return null;
     }
-    function c(t) {
-      return "" + t;
+    function i(n) {
+      return "" + n;
     }
-    function f(t) {
+    function A(n) {
       try {
-        c(t);
-        var u = !1;
+        i(n);
+        var B = !1;
       } catch {
-        u = !0;
+        B = !0;
       }
-      if (u) {
-        u = console;
-        var b = u.error, m = typeof Symbol == "function" && Symbol.toStringTag && t[Symbol.toStringTag] || t.constructor.name || "Object";
-        return b.call(
-          u,
+      if (B) {
+        B = console;
+        var E = B.error, m = typeof Symbol == "function" && Symbol.toStringTag && n[Symbol.toStringTag] || n.constructor.name || "Object";
+        return E.call(
+          B,
           "The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",
           m
-        ), c(t);
+        ), i(n);
       }
     }
-    function i(t) {
-      if (t === p) return "<>";
-      if (typeof t == "object" && t !== null && t.$$typeof === O)
+    function u(n) {
+      if (n === x) return "<>";
+      if (typeof n == "object" && n !== null && n.$$typeof === V)
         return "<...>";
       try {
-        var u = e(t);
-        return u ? "<" + u + ">" : "<...>";
+        var B = e(n);
+        return B ? "<" + B + ">" : "<...>";
       } catch {
         return "<...>";
       }
     }
     function a() {
-      var t = I.A;
-      return t === null ? null : t.getOwner();
+      var n = L.A;
+      return n === null ? null : n.getOwner();
     }
     function o() {
       return Error("react-stack-top-frame");
     }
-    function s(t) {
-      if (D.call(t, "key")) {
-        var u = Object.getOwnPropertyDescriptor(t, "key").get;
-        if (u && u.isReactWarning) return !1;
+    function s(n) {
+      if (_.call(n, "key")) {
+        var B = Object.getOwnPropertyDescriptor(n, "key").get;
+        if (B && B.isReactWarning) return !1;
       }
-      return t.key !== void 0;
+      return n.key !== void 0;
     }
-    function h(t, u) {
-      function b() {
-        z || (z = !0, console.error(
+    function d(n, B) {
+      function E() {
+        J || (J = !0, console.error(
           "%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)",
-          u
+          B
         ));
       }
-      b.isReactWarning = !0, Object.defineProperty(t, "key", {
-        get: b,
+      E.isReactWarning = !0, Object.defineProperty(n, "key", {
+        get: E,
         configurable: !0
       });
     }
-    function n() {
-      var t = e(this.type);
-      return G[t] || (G[t] = !0, console.error(
+    function r() {
+      var n = e(this.type);
+      return q[n] || (q[n] = !0, console.error(
         "Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release."
-      )), t = this.props.ref, t !== void 0 ? t : null;
+      )), n = this.props.ref, n !== void 0 ? n : null;
     }
-    function l(t, u, b, m, Y, N) {
-      var B = b.ref;
-      return t = {
-        $$typeof: y,
-        type: t,
-        key: u,
-        props: b,
+    function l(n, B, E, m, Y, U) {
+      var b = E.ref;
+      return n = {
+        $$typeof: f,
+        type: n,
+        key: B,
+        props: E,
         _owner: m
-      }, (B !== void 0 ? B : null) !== null ? Object.defineProperty(t, "ref", {
+      }, (b !== void 0 ? b : null) !== null ? Object.defineProperty(n, "ref", {
         enumerable: !1,
-        get: n
-      }) : Object.defineProperty(t, "ref", { enumerable: !1, value: null }), t._store = {}, Object.defineProperty(t._store, "validated", {
+        get: r
+      }) : Object.defineProperty(n, "ref", { enumerable: !1, value: null }), n._store = {}, Object.defineProperty(n._store, "validated", {
         configurable: !1,
         enumerable: !1,
         writable: !0,
         value: 0
-      }), Object.defineProperty(t, "_debugInfo", {
+      }), Object.defineProperty(n, "_debugInfo", {
         configurable: !1,
         enumerable: !1,
         writable: !0,
         value: null
-      }), Object.defineProperty(t, "_debugStack", {
+      }), Object.defineProperty(n, "_debugStack", {
         configurable: !1,
         enumerable: !1,
         writable: !0,
         value: Y
-      }), Object.defineProperty(t, "_debugTask", {
+      }), Object.defineProperty(n, "_debugTask", {
         configurable: !1,
         enumerable: !1,
         writable: !0,
-        value: N
-      }), Object.freeze && (Object.freeze(t.props), Object.freeze(t)), t;
+        value: U
+      }), Object.freeze && (Object.freeze(n.props), Object.freeze(n)), n;
     }
-    function A(t, u, b, m, Y, N) {
-      var B = u.children;
-      if (B !== void 0)
+    function C(n, B, E, m, Y, U) {
+      var b = B.children;
+      if (b !== void 0)
         if (m)
-          if (g(B)) {
-            for (m = 0; m < B.length; m++)
-              k(B[m]);
-            Object.freeze && Object.freeze(B);
+          if (P(b)) {
+            for (m = 0; m < b.length; m++)
+              p(b[m]);
+            Object.freeze && Object.freeze(b);
           } else
             console.error(
               "React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead."
             );
-        else k(B);
-      if (D.call(u, "key")) {
-        B = e(t);
-        var F = Object.keys(u).filter(function(re) {
-          return re !== "key";
+        else p(b);
+      if (_.call(B, "key")) {
+        b = e(n);
+        var z = Object.keys(B).filter(function(ae) {
+          return ae !== "key";
         });
-        m = 0 < F.length ? "{key: someKey, " + F.join(": ..., ") + ": ...}" : "{key: someKey}", J[B + m] || (F = 0 < F.length ? "{" + F.join(": ..., ") + ": ...}" : "{}", console.error(
+        m = 0 < z.length ? "{key: someKey, " + z.join(": ..., ") + ": ...}" : "{key: someKey}", W[b + m] || (z = 0 < z.length ? "{" + z.join(": ..., ") + ": ...}" : "{}", console.error(
           `A props object containing a "key" prop is being spread into JSX:
   let props = %s;
   <%s {...props} />
@@ -209,75 +209,75 @@ React keys must be passed directly to JSX without using spread:
   let props = %s;
   <%s key={someKey} {...props} />`,
           m,
-          B,
-          F,
-          B
-        ), J[B + m] = !0);
+          b,
+          z,
+          b
+        ), W[b + m] = !0);
       }
-      if (B = null, b !== void 0 && (f(b), B = "" + b), s(u) && (f(u.key), B = "" + u.key), "key" in u) {
-        b = {};
-        for (var ee in u)
-          ee !== "key" && (b[ee] = u[ee]);
-      } else b = u;
-      return B && h(
-        b,
-        typeof t == "function" ? t.displayName || t.name || "Unknown" : t
+      if (b = null, E !== void 0 && (A(E), b = "" + E), s(B) && (A(B.key), b = "" + B.key), "key" in B) {
+        E = {};
+        for (var ne in B)
+          ne !== "key" && (E[ne] = B[ne]);
+      } else E = B;
+      return b && d(
+        E,
+        typeof n == "function" ? n.displayName || n.name || "Unknown" : n
       ), l(
-        t,
-        B,
+        n,
         b,
+        E,
         a(),
         Y,
-        N
+        U
       );
     }
-    function k(t) {
-      v(t) ? t._store && (t._store.validated = 1) : typeof t == "object" && t !== null && t.$$typeof === O && (t._payload.status === "fulfilled" ? v(t._payload.value) && t._payload.value._store && (t._payload.value._store.validated = 1) : t._store && (t._store.validated = 1));
+    function p(n) {
+      D(n) ? n._store && (n._store.validated = 1) : typeof n == "object" && n !== null && n.$$typeof === V && (n._payload.status === "fulfilled" ? D(n._payload.value) && n._payload.value._store && (n._payload.value._store.validated = 1) : n._store && (n._store.validated = 1));
     }
-    function v(t) {
-      return typeof t == "object" && t !== null && t.$$typeof === y;
+    function D(n) {
+      return typeof n == "object" && n !== null && n.$$typeof === f;
     }
-    var $ = de, y = Symbol.for("react.transitional.element"), x = Symbol.for("react.portal"), p = Symbol.for("react.fragment"), S = Symbol.for("react.strict_mode"), _ = Symbol.for("react.profiler"), U = Symbol.for("react.consumer"), L = Symbol.for("react.context"), P = Symbol.for("react.forward_ref"), H = Symbol.for("react.suspense"), X = Symbol.for("react.suspense_list"), Z = Symbol.for("react.memo"), O = Symbol.for("react.lazy"), w = Symbol.for("react.activity"), Q = Symbol.for("react.client.reference"), I = $.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, D = Object.prototype.hasOwnProperty, g = Array.isArray, E = console.createTask ? console.createTask : function() {
+    var $ = he, f = Symbol.for("react.transitional.element"), c = Symbol.for("react.portal"), x = Symbol.for("react.fragment"), v = Symbol.for("react.strict_mode"), y = Symbol.for("react.profiler"), k = Symbol.for("react.consumer"), O = Symbol.for("react.context"), N = Symbol.for("react.forward_ref"), Z = Symbol.for("react.suspense"), Q = Symbol.for("react.suspense_list"), K = Symbol.for("react.memo"), V = Symbol.for("react.lazy"), F = Symbol.for("react.activity"), ee = Symbol.for("react.client.reference"), L = $.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, _ = Object.prototype.hasOwnProperty, P = Array.isArray, g = console.createTask ? console.createTask : function() {
       return null;
     };
     $ = {
-      react_stack_bottom_frame: function(t) {
-        return t();
+      react_stack_bottom_frame: function(n) {
+        return n();
       }
     };
-    var z, G = {}, K = $.react_stack_bottom_frame.bind(
+    var J, q = {}, te = $.react_stack_bottom_frame.bind(
       $,
       o
-    )(), R = E(i(o)), J = {};
-    oe.Fragment = p, oe.jsx = function(t, u, b) {
-      var m = 1e4 > I.recentlyCreatedOwnerStacks++;
-      return A(
-        t,
-        u,
-        b,
+    )(), j = g(u(o)), W = {};
+    ie.Fragment = x, ie.jsx = function(n, B, E) {
+      var m = 1e4 > L.recentlyCreatedOwnerStacks++;
+      return C(
+        n,
+        B,
+        E,
         !1,
-        m ? Error("react-stack-top-frame") : K,
-        m ? E(i(t)) : R
+        m ? Error("react-stack-top-frame") : te,
+        m ? g(u(n)) : j
       );
-    }, oe.jsxs = function(t, u, b) {
-      var m = 1e4 > I.recentlyCreatedOwnerStacks++;
-      return A(
-        t,
-        u,
-        b,
+    }, ie.jsxs = function(n, B, E) {
+      var m = 1e4 > L.recentlyCreatedOwnerStacks++;
+      return C(
+        n,
+        B,
+        E,
         !0,
-        m ? Error("react-stack-top-frame") : K,
-        m ? E(i(t)) : R
+        m ? Error("react-stack-top-frame") : te,
+        m ? g(u(n)) : j
       );
     };
-  })()), oe;
+  })()), ie;
 }
-var be;
-function ge() {
-  return be || (be = 1, process.env.NODE_ENV === "production" ? se.exports = je() : se.exports = Te()), se.exports;
+var Ee;
+function Re() {
+  return Ee || (Ee = 1, process.env.NODE_ENV === "production" ? ue.exports = je() : ue.exports = Te()), ue.exports;
 }
-var d = ge();
-const Pe = ["A", "B", "AB"], Re = ["A", "B", "C", "AB", "BC", "CA", "ABC"], me = [
+var h = Re();
+const Ie = ["A", "B", "AB"], Oe = ["A", "B", "C", "AB", "BC", "CA", "ABC"], be = [
   "A",
   "B",
   "C",
@@ -293,11 +293,43 @@ const Pe = ["A", "B", "AB"], Re = ["A", "B", "C", "AB", "BC", "CA", "ABC"], me =
   "ACD",
   "BCD",
   "ABCD"
-], ce = {
+], pe = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "AB",
+  "AC",
+  "AD",
+  "AE",
+  "BC",
+  "BD",
+  "BE",
+  "CD",
+  "CE",
+  "DE",
+  "ABC",
+  "ABD",
+  "ABE",
+  "ACD",
+  "ACE",
+  "ADE",
+  "BCD",
+  "BCE",
+  "BDE",
+  "CDE",
+  "ABCD",
+  "ABCE",
+  "ABDE",
+  "ACDE",
+  "BCDE",
+  "ABCDE"
+], Ae = {
   A: "Set A",
   B: "Set B",
   AB: "Set A & Set B"
-}, q = {
+}, X = {
   A: "Set A",
   B: "Set B",
   C: "Set C",
@@ -305,7 +337,7 @@ const Pe = ["A", "B", "AB"], Re = ["A", "B", "C", "AB", "BC", "CA", "ABC"], me =
   BC: "Set B & Set C",
   CA: "Set C & Set A",
   ABC: "Set A & Set B & Set C"
-}, Me = {
+}, Ne = {
   A: "Set A",
   B: "Set B",
   C: "Set C",
@@ -321,14 +353,46 @@ const Pe = ["A", "B", "AB"], Re = ["A", "B", "C", "AB", "BC", "CA", "ABC"], me =
   ACD: "A & C & D",
   BCD: "B & C & D",
   ABCD: "A & B & C & D"
+}, we = {
+  A: "Set A",
+  B: "Set B",
+  C: "Set C",
+  D: "Set D",
+  E: "Set E",
+  AB: "A & B",
+  AC: "A & C",
+  AD: "A & D",
+  AE: "A & E",
+  BC: "B & C",
+  BD: "B & D",
+  BE: "B & E",
+  CD: "C & D",
+  CE: "C & E",
+  DE: "D & E",
+  ABC: "A & B & C",
+  ABD: "A & B & D",
+  ABE: "A & B & E",
+  ACD: "A & C & D",
+  ACE: "A & C & E",
+  ADE: "A & D & E",
+  BCD: "B & C & D",
+  BCE: "B & C & E",
+  BDE: "B & D & E",
+  CDE: "C & D & E",
+  ABCD: "A & B & C & D",
+  ABCE: "A & B & C & E",
+  ABDE: "A & B & D & E",
+  ACDE: "A & C & D & E",
+  BCDE: "B & C & D & E",
+  ABCDE: "A & B & C & D & E"
 };
-function Oe(e) {
+function Ve(e) {
   return [...e].sort().join("");
 }
-function we(e, c) {
-  const f = c === 2 ? Pe : c === 3 ? Re : me;
-  let i;
-  c === 2 ? i = { A: 0, B: 0, AB: 0 } : c === 3 ? i = { A: 0, B: 0, C: 0, AB: 0, BC: 0, CA: 0, ABC: 0 } : i = {
+function Fe(e, i) {
+  const A = i === 2 ? Ie : i === 3 ? Oe : i === 4 ? be : pe;
+  let u;
+  i === 2 ? u = { A: 0, B: 0, AB: 0 } : i === 3 ? u = { A: 0, B: 0, C: 0, AB: 0, BC: 0, CA: 0, ABC: 0 } : i === 4 ? u = {
     A: 0,
     B: 0,
     C: 0,
@@ -344,18 +408,50 @@ function we(e, c) {
     ACD: 0,
     BCD: 0,
     ABCD: 0
+  } : u = {
+    A: 0,
+    B: 0,
+    C: 0,
+    D: 0,
+    E: 0,
+    AB: 0,
+    AC: 0,
+    AD: 0,
+    AE: 0,
+    BC: 0,
+    BD: 0,
+    BE: 0,
+    CD: 0,
+    CE: 0,
+    DE: 0,
+    ABC: 0,
+    ABD: 0,
+    ABE: 0,
+    ACD: 0,
+    ACE: 0,
+    ADE: 0,
+    BCD: 0,
+    BCE: 0,
+    BDE: 0,
+    CDE: 0,
+    ABCD: 0,
+    ABCE: 0,
+    ABDE: 0,
+    ACDE: 0,
+    BCDE: 0,
+    ABCDE: 0
   };
   const a = {};
   for (const o of e) {
-    const s = Oe(o.sets);
-    f.includes(s) && (i[s] = o.value, a[s] = o.name);
+    let s = Ve(o.sets);
+    i === 3 && s === "AC" && (s = "CA"), A.includes(s) && (u[s] = o.value, a[s] = o.name);
   }
-  return { values: i, regionLabels: a };
+  return { values: u, regionLabels: a };
 }
-function M(e, c, f) {
-  return c[e] ?? f[e] ?? e;
+function I(e, i, A) {
+  return i[e] ?? A[e] ?? e;
 }
-const ue = {
+const de = {
   classic: {
     A: "#3b82f6",
     // blue
@@ -363,14 +459,18 @@ const ue = {
     // red
     C: "#eab308",
     // yellow
+    D: "#a855f7",
+    // purple
+    E: "#14b8a6",
+    // teal
     AB: "#8b5cf6",
     // violet
     BC: "#f97316",
     // orange
     CA: "#10b981",
     // emerald
-    ABC: "#4b5563",
-    // slate gray
+    ABC: "#a16207",
+    // warm amber for the three-way overlap
     stroke: "#ffffff",
     hoverStroke: "#1e293b",
     text: "#1e293b",
@@ -472,228 +572,331 @@ const ue = {
     tooltipBorder: "#a7f3d0"
   }
 };
-function pe(e, c) {
-  const f = c.x - e.x, i = c.y - e.y, a = Math.hypot(f, i);
-  if (a > e.r + c.r || a < Math.abs(e.r - c.r) || a === 0)
+function ve(e, i) {
+  const A = i.x - e.x, u = i.y - e.y, a = Math.hypot(A, u);
+  if (a > e.r + i.r || a < Math.abs(e.r - i.r) || a === 0)
     return null;
-  const o = (e.r * e.r - c.r * c.r + a * a) / (2 * a), s = Math.sqrt(Math.max(0, e.r * e.r - o * o)), h = e.x + o * f / a, n = e.y + o * i / a, l = -(i * s) / a, A = f * s / a;
+  const o = (e.r * e.r - i.r * i.r + a * a) / (2 * a), s = Math.sqrt(Math.max(0, e.r * e.r - o * o)), d = e.x + o * A / a, r = e.y + o * u / a, l = -(u * s) / a, C = A * s / a;
   return {
-    p1: { x: h + l, y: n + A },
-    p2: { x: h - l, y: n - A }
+    p1: { x: d + l, y: r + C },
+    p2: { x: d - l, y: r - C }
   };
 }
-function fe(e, c, f) {
-  const i = pe(e, c);
-  if (!i)
-    return { inner: { x: e.x, y: e.y }, outer: { x: c.x, y: c.y } };
-  const a = Math.hypot(i.p1.x - f.x, i.p1.y - f.y), o = Math.hypot(i.p2.x - f.x, i.p2.y - f.y);
-  return a < o ? { inner: i.p1, outer: i.p2 } : { inner: i.p2, outer: i.p1 };
+function Be(e, i, A) {
+  const u = ve(e, i);
+  if (!u)
+    return { inner: { x: e.x, y: e.y }, outer: { x: i.x, y: i.y } };
+  const a = Math.hypot(u.p1.x - A.x, u.p1.y - A.y), o = Math.hypot(u.p2.x - A.x, u.p2.y - A.y);
+  return a < o ? { inner: u.p1, outer: u.p2 } : { inner: u.p2, outer: u.p1 };
 }
-function Ne(e, c, f, i = 0.55, a = { A: 0, B: 0, AB: 0 }, o = {}) {
-  const s = e / 2, h = c / 2, n = f || Math.min(e, c) * 0.28, l = 2 * n * i, A = { x: s - l / 2, y: h, r: n }, k = { x: s + l / 2, y: h, r: n }, v = pe(A, k);
-  if (!v)
+function Le(e, i, A, u = 0.55, a = { A: 0, B: 0, AB: 0 }, o = {}) {
+  const s = e / 2, d = i / 2, r = A || Math.min(e, i) * 0.28, l = 2 * r * u, C = { x: s - l / 2, y: d, r }, p = { x: s + l / 2, y: d, r }, D = ve(C, p);
+  if (!D)
     return [];
-  const $ = v.p1.y < v.p2.y ? v.p1 : v.p2, y = v.p1.y < v.p2.y ? v.p2 : v.p1, x = `M ${y.x} ${y.y} A ${n} ${n} 0 1 1 ${$.x} ${$.y} A ${n} ${n} 0 0 0 ${y.x} ${y.y}`, p = `M ${$.x} ${$.y} A ${n} ${n} 0 1 1 ${y.x} ${y.y} A ${n} ${n} 0 0 0 ${$.x} ${$.y}`, S = `M ${$.x} ${$.y} A ${n} ${n} 0 0 1 ${y.x} ${y.y} A ${n} ${n} 0 0 1 ${$.x} ${$.y}`, _ = l * 0.75, U = { x: s - _, y: h }, L = { x: s + _, y: h }, P = { x: s, y: h };
+  const $ = D.p1.y < D.p2.y ? D.p1 : D.p2, f = D.p1.y < D.p2.y ? D.p2 : D.p1, c = `M ${f.x} ${f.y} A ${r} ${r} 0 1 1 ${$.x} ${$.y} A ${r} ${r} 0 0 0 ${f.x} ${f.y}`, x = `M ${$.x} ${$.y} A ${r} ${r} 0 1 1 ${f.x} ${f.y} A ${r} ${r} 0 0 0 ${$.x} ${$.y}`, v = `M ${$.x} ${$.y} A ${r} ${r} 0 0 1 ${f.x} ${f.y} A ${r} ${r} 0 0 1 ${$.x} ${$.y}`, y = l * 0.75, k = { x: s - y, y: d }, O = { x: s + y, y: d }, N = { x: s, y: d };
   return [
-    { id: "A", path: x, labelPosition: U, label: M("A", o, ce), value: a.A },
-    { id: "B", path: p, labelPosition: L, label: M("B", o, ce), value: a.B },
-    { id: "AB", path: S, labelPosition: P, label: M("AB", o, ce), value: a.AB }
+    { id: "A", path: c, labelPosition: k, label: I("A", o, Ae), value: a.A },
+    { id: "B", path: x, labelPosition: O, label: I("B", o, Ae), value: a.B },
+    { id: "AB", path: v, labelPosition: N, label: I("AB", o, Ae), value: a.AB }
   ];
 }
-function Ie(e, c, f, i = 0.5, a = { A: 0, B: 0, C: 0, AB: 0, BC: 0, CA: 0, ABC: 0 }, o = {}) {
-  const s = e / 2, h = c / 2, n = f || Math.min(e, c) * 0.25, l = n * i, A = { x: s, y: h - l, r: n }, k = { x: s - l * Math.cos(Math.PI / 6), y: h + l * Math.sin(Math.PI / 6), r: n }, v = { x: s + l * Math.cos(Math.PI / 6), y: h + l * Math.sin(Math.PI / 6), r: n }, { inner: $, outer: y } = fe(A, k, v), { inner: x, outer: p } = fe(k, v, A), { inner: S, outer: _ } = fe(v, A, k), U = `M ${S.x} ${S.y} A ${n} ${n} 0 0 1 ${$.x} ${$.y} A ${n} ${n} 0 0 0 ${x.x} ${x.y} A ${n} ${n} 0 0 0 ${S.x} ${S.y}`, L = `M ${y.x} ${y.y} A ${n} ${n} 0 0 1 ${S.x} ${S.y} A ${n} ${n} 0 0 1 ${x.x} ${x.y} A ${n} ${n} 0 0 0 ${y.x} ${y.y}`, P = `M ${p.x} ${p.y} A ${n} ${n} 0 0 0 ${$.x} ${$.y} A ${n} ${n} 0 0 1 ${S.x} ${S.y} A ${n} ${n} 0 0 0 ${p.x} ${p.y}`, H = `M ${_.x} ${_.y} A ${n} ${n} 0 0 0 ${x.x} ${x.y} A ${n} ${n} 0 0 1 ${$.x} ${$.y} A ${n} ${n} 0 0 0 ${_.x} ${_.y}`, X = `M ${y.x} ${y.y} A ${n} ${n} 0 1 1 ${_.x} ${_.y} A ${n} ${n} 0 0 0 ${x.x} ${x.y} A ${n} ${n} 0 0 0 ${y.x} ${y.y}`, Z = `M ${p.x} ${p.y} A ${n} ${n} 0 1 1 ${y.x} ${y.y} A ${n} ${n} 0 0 0 ${S.x} ${S.y} A ${n} ${n} 0 0 0 ${p.x} ${p.y}`, O = `M ${_.x} ${_.y} A ${n} ${n} 0 1 1 ${p.x} ${p.y} A ${n} ${n} 0 0 0 ${$.x} ${$.y} A ${n} ${n} 0 0 0 ${_.x} ${_.y}`, w = l * 1.5 + n * 0.2, Q = { x: s, y: h - w }, I = {
-    x: s - w * Math.cos(Math.PI / 6),
-    y: h + w * Math.sin(Math.PI / 6)
-  }, D = {
-    x: s + w * Math.cos(Math.PI / 6),
-    y: h + w * Math.sin(Math.PI / 6)
-  }, g = l * 0.7, E = { x: s, y: h + g }, z = {
-    x: s + g * Math.cos(Math.PI / 6),
-    y: h - g * Math.sin(Math.PI / 6)
-  }, G = {
-    x: s - g * Math.cos(Math.PI / 6),
-    y: h - g * Math.sin(Math.PI / 6)
-  }, K = { x: s, y: h };
+function We(e, i, A, u = 0.5, a = { A: 0, B: 0, C: 0, AB: 0, BC: 0, CA: 0, ABC: 0 }, o = {}) {
+  const s = e / 2, d = i / 2, r = A || Math.min(e, i) * 0.25, l = r * u, C = { x: s, y: d - l, r }, p = { x: s - l * Math.cos(Math.PI / 6), y: d + l * Math.sin(Math.PI / 6), r }, D = { x: s + l * Math.cos(Math.PI / 6), y: d + l * Math.sin(Math.PI / 6), r }, { inner: $, outer: f } = Be(C, p, D), { inner: c, outer: x } = Be(p, D, C), { inner: v, outer: y } = Be(D, C, p), k = `M ${v.x} ${v.y} A ${r} ${r} 0 0 1 ${$.x} ${$.y} A ${r} ${r} 0 0 0 ${c.x} ${c.y} A ${r} ${r} 0 0 0 ${v.x} ${v.y}`, O = `M ${f.x} ${f.y} A ${r} ${r} 0 0 1 ${v.x} ${v.y} A ${r} ${r} 0 0 1 ${c.x} ${c.y} A ${r} ${r} 0 0 0 ${f.x} ${f.y}`, N = `M ${x.x} ${x.y} A ${r} ${r} 0 0 0 ${$.x} ${$.y} A ${r} ${r} 0 0 1 ${v.x} ${v.y} A ${r} ${r} 0 0 0 ${x.x} ${x.y}`, Z = `M ${y.x} ${y.y} A ${r} ${r} 0 0 0 ${c.x} ${c.y} A ${r} ${r} 0 0 1 ${$.x} ${$.y} A ${r} ${r} 0 0 0 ${y.x} ${y.y}`, Q = `M ${f.x} ${f.y} A ${r} ${r} 0 1 1 ${y.x} ${y.y} A ${r} ${r} 0 0 0 ${c.x} ${c.y} A ${r} ${r} 0 0 0 ${f.x} ${f.y}`, K = `M ${x.x} ${x.y} A ${r} ${r} 0 1 1 ${f.x} ${f.y} A ${r} ${r} 0 0 0 ${v.x} ${v.y} A ${r} ${r} 0 0 0 ${x.x} ${x.y}`, V = `M ${y.x} ${y.y} A ${r} ${r} 0 1 1 ${x.x} ${x.y} A ${r} ${r} 0 0 0 ${$.x} ${$.y} A ${r} ${r} 0 0 0 ${y.x} ${y.y}`, F = l * 1.5 + r * 0.2, ee = { x: s, y: d - F }, L = {
+    x: s - F * Math.cos(Math.PI / 6),
+    y: d + F * Math.sin(Math.PI / 6)
+  }, _ = {
+    x: s + F * Math.cos(Math.PI / 6),
+    y: d + F * Math.sin(Math.PI / 6)
+  }, P = l * 1.43, g = { x: s, y: d + P }, J = {
+    x: s + P * Math.cos(Math.PI / 6),
+    y: d - P * Math.sin(Math.PI / 6)
+  }, q = {
+    x: s - P * Math.cos(Math.PI / 6),
+    y: d - P * Math.sin(Math.PI / 6)
+  }, te = { x: s, y: d };
   return [
-    { id: "A", path: X, labelPosition: Q, label: M("A", o, q), value: a.A },
-    { id: "B", path: Z, labelPosition: I, label: M("B", o, q), value: a.B },
-    { id: "C", path: O, labelPosition: D, label: M("C", o, q), value: a.C },
-    { id: "AB", path: L, labelPosition: G, label: M("AB", o, q), value: a.AB },
-    { id: "BC", path: P, labelPosition: E, label: M("BC", o, q), value: a.BC },
-    { id: "CA", path: H, labelPosition: z, label: M("CA", o, q), value: a.CA },
-    { id: "ABC", path: U, labelPosition: K, label: M("ABC", o, q), value: a.ABC }
+    { id: "A", path: Q, labelPosition: ee, label: I("A", o, X), value: a.A },
+    { id: "B", path: K, labelPosition: L, label: I("B", o, X), value: a.B },
+    { id: "C", path: V, labelPosition: _, label: I("C", o, X), value: a.C },
+    { id: "AB", path: O, labelPosition: q, label: I("AB", o, X), value: a.AB },
+    { id: "BC", path: N, labelPosition: g, label: I("BC", o, X), value: a.BC },
+    { id: "CA", path: Z, labelPosition: J, label: I("CA", o, X), value: a.CA },
+    { id: "ABC", path: k, labelPosition: te, label: I("ABC", o, X), value: a.ABC }
   ];
 }
-function le(e, c, f, i, a) {
-  const o = a * Math.PI / 180, s = Math.cos(o), h = Math.sin(o), n = e - f * s, l = c - f * h, A = e + f * s, k = c + f * h;
-  return `M ${n} ${l} A ${f} ${i} ${a} 1 1 ${A} ${k} A ${f} ${i} ${a} 1 1 ${n} ${l}`;
+function Ye(e, i, A, u = 0.5, a = { A: 0, B: 0, C: 0, AB: 0, BC: 0, CA: 0, ABC: 0 }, o = {}) {
+  const s = e / 2, d = i / 2, r = A || Math.min(e, i) * 0.25, l = r * u, C = {
+    A: { x: s, y: d - l, r },
+    B: { x: s - l * Math.cos(Math.PI / 6), y: d + l * Math.sin(Math.PI / 6), r },
+    C: { x: s + l * Math.cos(Math.PI / 6), y: d + l * Math.sin(Math.PI / 6), r }
+  }, p = (f) => `M ${f.x - f.r} ${f.y} A ${f.r} ${f.r} 0 1 0 ${f.x + f.r} ${f.y} A ${f.r} ${f.r} 0 1 0 ${f.x - f.r} ${f.y}`, D = Object.fromEntries(
+    Object.entries(C).map(([f, c]) => [f, p(c)])
+  ), $ = ["A", "B", "C"];
+  return {
+    basePaths: D,
+    regions: We(e, i, A, u, a, o).map((f) => {
+      const c = f.id.split("");
+      return {
+        ...f,
+        path: "",
+        isMasked: !0,
+        baseId: c[0],
+        clipIds: c.slice(1),
+        maskIds: $.filter((x) => !c.includes(x))
+      };
+    })
+  };
 }
-function Fe(e, c, f = {}, i = {}) {
-  const a = e / 2, o = c / 2, s = Math.min(e, c) / 400, h = 120 * s, n = 60 * s, l = {
-    A: le(a - 64 * s, o + 20 * s, h, n, 50),
-    B: le(a + 64 * s, o + 20 * s, h, n, -50),
-    C: le(a - 12 * s, o - 20 * s, h, n, 50),
-    D: le(a + 12 * s, o - 20 * s, h, n, -50)
-  }, A = (v, $) => ({
-    x: a + v * s,
+function ce(e, i, A, u, a) {
+  const o = a * Math.PI / 180, s = Math.cos(o), d = Math.sin(o), r = e - A * s, l = i - A * d, C = e + A * s, p = i + A * d;
+  return `M ${r} ${l} A ${A} ${u} ${a} 1 1 ${C} ${p} A ${A} ${u} ${a} 1 1 ${r} ${l}`;
+}
+function Ue(e, i, A = {}, u = {}) {
+  const a = e / 2, o = i / 2, s = Math.min(e, i) / 400, d = 120 * s, r = 60 * s, l = {
+    A: ce(a - 64 * s, o + 20 * s, d, r, 50),
+    B: ce(a + 64 * s, o + 20 * s, d, r, -50),
+    C: ce(a - 12 * s, o - 20 * s, d, r, 50),
+    D: ce(a + 12 * s, o - 20 * s, d, r, -50)
+  }, C = (D, $) => ({
+    x: a + D * s,
     y: o + $ * s
-  }), k = [];
-  for (const v of me) {
-    const $ = v.split(""), y = ["A", "B", "C", "D"].filter((p) => !$.includes(p));
-    let x = { x: a, y: o };
-    switch (v) {
+  }), p = [];
+  for (const D of be) {
+    const $ = D.split(""), f = ["A", "B", "C", "D"].filter((x) => !$.includes(x));
+    let c = { x: a, y: o };
+    switch (D) {
       case "A":
-        x = A(-110, 20);
+        c = C(-110, 20);
         break;
       case "B":
-        x = A(110, 20);
+        c = C(110, 20);
         break;
       case "C":
-        x = A(-50, -80);
+        c = C(-50, -80);
         break;
       case "D":
-        x = A(50, -80);
+        c = C(50, -80);
         break;
       case "AB":
-        x = A(0, 95);
+        c = C(0, 95);
         break;
       case "CD":
-        x = A(0, -60);
+        c = C(0, -60);
         break;
       case "AC":
-        x = A(-80, -20);
+        c = C(-80, -20);
         break;
       case "BD":
-        x = A(80, -20);
+        c = C(80, -20);
         break;
       case "AD":
-        x = A(-45, 55);
+        c = C(-45, 55);
         break;
       case "BC":
-        x = A(45, 55);
+        c = C(45, 55);
         break;
       case "ABC":
-        x = A(-25, 60);
+        c = C(-25, 60);
         break;
       case "ABD":
-        x = A(25, 60);
+        c = C(25, 60);
         break;
       case "ACD":
-        x = A(-30, -10);
+        c = C(-30, -10);
         break;
       case "BCD":
-        x = A(30, -10);
+        c = C(30, -10);
         break;
       case "ABCD":
-        x = A(0, 42);
+        c = C(0, 42);
         break;
     }
-    k.push({
-      id: v,
+    p.push({
+      id: D,
       path: "",
-      labelPosition: x,
-      label: M(v, i, Me),
-      value: f[v] || 0,
+      labelPosition: c,
+      label: I(D, u, Ne),
+      value: A[D] || 0,
       isMasked: !0,
       baseId: $[0],
       clipIds: $.slice(1),
-      maskIds: y
+      maskIds: f
     });
   }
-  return { regions: k, basePaths: l };
+  return { regions: p, basePaths: l };
 }
-function Ve(e) {
-  return typeof e == "string" ? ue[e] || ue.classic : { ...ue.classic, ...e };
+function ze(e, i, A = {}, u = {}) {
+  const a = e / 2, o = i / 2, s = Math.min(e, i) / 400, d = 150 * s, r = 80 * s, l = 35 * s, C = -15, p = {}, D = ["A", "B", "C", "D", "E"];
+  for (let c = 0; c < 5; c++) {
+    const x = -Math.PI / 2 + c * 2 * Math.PI / 5, v = -90 + c * 72, y = a + l * Math.cos(x), k = o + l * Math.sin(x);
+    p[D[c]] = ce(y, k, d, r, v + C);
+  }
+  const $ = (c) => {
+    const x = {
+      A: { dist: 136, angleDeg: -100.6 },
+      B: { dist: 136.1, angleDeg: -28.6 },
+      AD: { dist: 101.3, angleDeg: -86.9 },
+      AB: { dist: 107.9, angleDeg: -55.1 },
+      ABD: { dist: 96.6, angleDeg: -65 },
+      AE: { dist: 108.4, angleDeg: -127.6 },
+      ADE: { dist: 87.8, angleDeg: -102.7 },
+      E: { dist: 136.1, angleDeg: -172.6 },
+      ABDE: { dist: 76.4, angleDeg: -59.4 },
+      ACE: { dist: 96.6, angleDeg: -137 },
+      ACDE: { dist: 76.4, angleDeg: -131.4 },
+      ABCDE: { dist: 0, angleDeg: -147.2 },
+      CE: { dist: 101.3, angleDeg: -159 },
+      ABE: { dist: 87.7, angleDeg: -30.7 },
+      BE: { dist: 101.4, angleDeg: -15 },
+      ABCE: { dist: 76.4, angleDeg: 12.5 },
+      CDE: { dist: 87.8, angleDeg: -174.9 },
+      BCE: { dist: 96.6, angleDeg: 6.9 },
+      BCDE: { dist: 76.3, angleDeg: 156.5 },
+      DE: { dist: 107.8, angleDeg: 160.7 },
+      BC: { dist: 107.8, angleDeg: 16.7 },
+      BDE: { dist: 96.4, angleDeg: 150.9 },
+      C: { dist: 136, angleDeg: 43.4 },
+      ABC: { dist: 87.7, angleDeg: 41.5 },
+      D: { dist: 136, angleDeg: 115.4 },
+      AC: { dist: 101.3, angleDeg: 57 },
+      BD: { dist: 101.4, angleDeg: 128.9 },
+      ABCD: { dist: 76.4, angleDeg: 84.8 },
+      BCD: { dist: 87.6, angleDeg: 113.7 },
+      ACD: { dist: 96.5, angleDeg: 78.8 },
+      CD: { dist: 107.8, angleDeg: 88.7 }
+    }, v = [...c].sort().join(""), y = x[v];
+    if (y) {
+      let k = y.dist;
+      c.length === 4 ? k += 0 : c.length === 3 ? k += 12 : c.length === 2 ? k += 20 : c.length === 1 && (k += 25);
+      const O = y.angleDeg * Math.PI / 180;
+      return {
+        x: a + k * s * Math.cos(O),
+        y: o + k * s * Math.sin(O)
+      };
+    }
+    return { x: a, y: o };
+  }, f = [];
+  for (const c of pe) {
+    const x = c.split(""), v = D.filter((y) => !x.includes(y));
+    f.push({
+      id: c,
+      path: "",
+      labelPosition: $(x),
+      label: I(c, u, we),
+      value: A[c] || 0,
+      isMasked: !0,
+      baseId: x[0],
+      clipIds: x.slice(1),
+      maskIds: v
+    });
+  }
+  return { regions: f, basePaths: p };
 }
-const ze = ({
+function Ge(e) {
+  return typeof e == "string" ? de[e] || de.classic : { ...de.classic, ...e };
+}
+const Ze = ({
   setsCount: e = 2,
-  data: c,
-  theme: f = "classic",
-  colors: i,
+  data: i,
+  theme: A = "classic",
+  colors: u,
   width: a = 400,
   height: o = 400,
   radius: s,
-  spacing: h,
-  fillOpacity: n = 0.65,
+  spacing: d,
+  fillOpacity: r = 0.65,
   hoverOpacity: l = 0.85,
-  strokeWidth: A = 2,
-  strokeColor: k,
-  hoverStrokeColor: v,
+  strokeWidth: C = 2,
+  strokeColor: p,
+  hoverStrokeColor: D,
   showLabels: $ = !0,
-  showValues: y = !0,
-  showTooltip: x = !0,
-  valueFormat: p,
-  renderLabel: S,
-  renderTooltip: _,
-  animated: U = !0,
-  animationDuration: L = 200,
-  fontSize: P = 13,
-  labelStyle: H,
-  valueStyle: X,
-  onRegionClick: Z,
-  onRegionHover: O,
-  className: w = "",
-  style: Q
+  showValues: f = !0,
+  showTooltip: c = !0,
+  valueFormat: x,
+  renderLabel: v,
+  renderTooltip: y,
+  animated: k = !0,
+  animationDuration: O = 200,
+  fontSize: N = 13,
+  labelStyle: Z,
+  valueStyle: Q,
+  onRegionClick: K,
+  onRegionHover: V,
+  className: F = "",
+  style: ee
 }) => {
-  const I = De(null), D = ne(() => Ve(f), [f]), g = e === 2 || e === 3 || e === 4, [E, z] = $e(null), [G, K] = $e({ x: 0, y: 0 }), { values: R, regionLabels: J } = ne(() => g ? we(c, e) : { values: { A: 0, B: 0, AB: 0 }, regionLabels: {} }, [c, e, g]), t = typeof a == "number" ? a : 400, u = typeof o == "number" ? o : 400, b = ne(() => {
+  const L = Pe(null), _ = oe(() => Ge(A), [A]), P = e === 2 || e === 3 || e === 4 || e === 5, [g, J] = $e(null), [q, te] = $e({ x: 0, y: 0 }), { values: j, regionLabels: W } = oe(() => P ? Fe(i, e) : { values: { A: 0, B: 0, AB: 0 }, regionLabels: {} }, [i, e, P]), n = typeof a == "number" ? a : 400, B = typeof o == "number" ? o : 400, E = oe(() => {
     if (e === 2) {
-      const r = R;
-      return (r.A || 0) + (r.B || 0) + (r.AB || 0);
+      const t = j;
+      return (t.A || 0) + (t.B || 0) + (t.AB || 0);
     } else if (e === 3) {
-      const r = R;
-      return (r.A || 0) + (r.B || 0) + (r.C || 0) + (r.AB || 0) + (r.BC || 0) + (r.CA || 0) + (r.ABC || 0);
+      const t = j;
+      return (t.A || 0) + (t.B || 0) + (t.C || 0) + (t.AB || 0) + (t.BC || 0) + (t.CA || 0) + (t.ABC || 0);
     } else if (e === 4) {
-      const r = R;
-      return (r.A || 0) + (r.B || 0) + (r.C || 0) + (r.D || 0) + (r.AB || 0) + (r.AC || 0) + (r.AD || 0) + (r.BC || 0) + (r.BD || 0) + (r.CD || 0) + (r.ABC || 0) + (r.ABD || 0) + (r.ACD || 0) + (r.BCD || 0) + (r.ABCD || 0);
+      const t = j;
+      return (t.A || 0) + (t.B || 0) + (t.C || 0) + (t.D || 0) + (t.AB || 0) + (t.AC || 0) + (t.AD || 0) + (t.BC || 0) + (t.BD || 0) + (t.CD || 0) + (t.ABC || 0) + (t.ABD || 0) + (t.ACD || 0) + (t.BCD || 0) + (t.ABCD || 0);
+    } else if (e === 5) {
+      const t = j;
+      return (t.A || 0) + (t.B || 0) + (t.C || 0) + (t.D || 0) + (t.E || 0) + (t.AB || 0) + (t.AC || 0) + (t.AD || 0) + (t.AE || 0) + (t.BC || 0) + (t.BD || 0) + (t.BE || 0) + (t.CD || 0) + (t.CE || 0) + (t.DE || 0) + (t.ABC || 0) + (t.ABD || 0) + (t.ABE || 0) + (t.ACD || 0) + (t.ACE || 0) + (t.ADE || 0) + (t.BCD || 0) + (t.BCE || 0) + (t.BDE || 0) + (t.CDE || 0) + (t.ABCD || 0) + (t.ABCE || 0) + (t.ABDE || 0) + (t.ACDE || 0) + (t.BCDE || 0) + (t.ABCDE || 0);
     }
     return 0;
-  }, [R, e]), { regions: m, basePaths: Y } = ne(() => e === 2 ? {
-    regions: Ne(
-      t,
-      u,
+  }, [j, e]), { regions: m, basePaths: Y } = oe(() => e === 2 ? {
+    regions: Le(
+      n,
+      B,
       s,
-      h ?? 0.55,
-      R,
-      J
+      d ?? 0.55,
+      j,
+      W
     ),
     basePaths: {}
-  } : e === 3 ? {
-    regions: Ie(
-      t,
-      u,
-      s,
-      h ?? 0.5,
-      R,
-      J
-    ),
-    basePaths: {}
-  } : e === 4 ? Fe(
-    t,
-    u,
-    R,
-    J
-  ) : { regions: [], basePaths: {} }, [e, t, u, s, h, R, J]), N = ne(() => {
-    if (!E || !g) return null;
-    const r = b > 0 ? E.value / b * 100 : 0, j = E.id;
-    let C = "#cbd5e1";
-    if (i) {
-      const te = i[j];
-      te && (C = te);
-    } else
-      C = D[j] || "#cbd5e1";
+  } : e === 3 ? Ye(
+    n,
+    B,
+    s,
+    d ?? 0.5,
+    j,
+    W
+  ) : e === 4 ? Ue(
+    n,
+    B,
+    j,
+    W
+  ) : e === 5 ? ze(
+    n,
+    B,
+    j,
+    W
+  ) : { regions: [], basePaths: {} }, [e, n, B, s, d, j, W]), U = (t) => {
+    const T = u == null ? void 0 : u[t];
+    if (T) return T;
+    const S = t.split(""), re = _[t];
+    if (re) return re;
+    if (S.length > 1) {
+      let R = 0, w = 0, se = 0, G = 0;
+      if (S.forEach((Ce) => {
+        const H = (u == null ? void 0 : u[Ce]) ?? _[Ce];
+        H != null && H.startsWith("#") && H.length === 7 && (R += parseInt(H.slice(1, 3), 16), w += parseInt(H.slice(3, 5), 16), se += parseInt(H.slice(5, 7), 16), G++);
+      }), G > 0)
+        return `rgb(${Math.round(R / G)}, ${Math.round(w / G)}, ${Math.round(se / G)})`;
+    }
+    return "#cbd5e1";
+  }, b = oe(() => {
+    if (!g || !P) return null;
+    const t = E > 0 ? g.value / E * 100 : 0;
     return {
-      id: j,
-      label: E.label,
-      value: E.value,
-      percentage: Math.round(r * 10) / 10,
-      color: C
+      id: g.id,
+      label: g.label,
+      value: g.value,
+      percentage: Math.round(t * 10) / 10,
+      color: U(g.id)
     };
-  }, [E, b, D, i, g]);
-  if (!g)
-    return /* @__PURE__ */ d.jsxs(
+  }, [g, E, P, U]);
+  if (!P)
+    return /* @__PURE__ */ h.jsxs(
       "div",
       {
-        className: `react-venn-container react-venn-unsupported ${w}`,
+        className: `react-venn-container react-venn-unsupported ${F}`,
         style: {
           width: typeof a == "number" ? `${a}px` : a,
           height: typeof o == "number" ? `${o}px` : o,
@@ -702,203 +905,199 @@ const ze = ({
           justifyContent: "center",
           flexDirection: "column",
           gap: "12px",
-          ...Q
+          ...ee
         },
         children: [
-          /* @__PURE__ */ d.jsxs("svg", { width: "48", height: "48", viewBox: "0 0 48 48", fill: "none", children: [
-            /* @__PURE__ */ d.jsx("circle", { cx: "24", cy: "24", r: "22", stroke: "#94a3b8", strokeWidth: "2", strokeDasharray: "4 3" }),
-            /* @__PURE__ */ d.jsx("text", { x: "24", y: "29", textAnchor: "middle", fontSize: "20", fill: "#94a3b8", children: "?" })
+          /* @__PURE__ */ h.jsxs("svg", { width: "48", height: "48", viewBox: "0 0 48 48", fill: "none", children: [
+            /* @__PURE__ */ h.jsx("circle", { cx: "24", cy: "24", r: "22", stroke: "#94a3b8", strokeWidth: "2", strokeDasharray: "4 3" }),
+            /* @__PURE__ */ h.jsx("text", { x: "24", y: "29", textAnchor: "middle", fontSize: "20", fill: "#94a3b8", children: "?" })
           ] }),
-          /* @__PURE__ */ d.jsxs("p", { className: "react-venn-unsupported-text", children: [
-            /* @__PURE__ */ d.jsxs("strong", { children: [
+          /* @__PURE__ */ h.jsxs("p", { className: "react-venn-unsupported-text", children: [
+            /* @__PURE__ */ h.jsxs("strong", { children: [
               e,
               "-set"
             ] }),
             " Venn diagrams are not currently supported."
           ] }),
-          /* @__PURE__ */ d.jsxs("p", { className: "react-venn-unsupported-sub", children: [
+          /* @__PURE__ */ h.jsxs("p", { className: "react-venn-unsupported-sub", children: [
             "Only ",
-            /* @__PURE__ */ d.jsx("strong", { children: "2-set" }),
+            /* @__PURE__ */ h.jsx("strong", { children: "2-set" }),
             ", ",
-            /* @__PURE__ */ d.jsx("strong", { children: "3-set" }),
+            /* @__PURE__ */ h.jsx("strong", { children: "3-set" }),
+            ", ",
+            /* @__PURE__ */ h.jsx("strong", { children: "4-set" }),
             ", and ",
-            /* @__PURE__ */ d.jsx("strong", { children: "4-set" }),
+            /* @__PURE__ */ h.jsx("strong", { children: "5-set" }),
             " diagrams are available."
           ] })
         ]
       }
     );
-  const B = k ?? D.stroke ?? "#ffffff", F = v ?? D.hoverStroke ?? "#1e293b", ee = (r) => {
-    if (i) {
-      const C = i[r];
-      if (C) return C;
-    }
-    return D[r] || "#cbd5e1";
-  }, re = (r, j) => p ? p(r, j) : String(r), ie = (r) => {
-    const j = b > 0 ? r.value / b * 100 : 0;
+  const z = p ?? _.stroke ?? "#ffffff", ne = D ?? _.hoverStroke ?? "#1e293b", ae = (t, T) => x ? x(t, T) : String(t), fe = (t) => {
+    const T = E > 0 ? t.value / E * 100 : 0;
     return {
-      id: r.id,
-      label: r.label,
-      value: r.value,
-      percentage: Math.round(j * 10) / 10,
-      color: ee(r.id)
+      id: t.id,
+      label: t.label,
+      value: t.value,
+      percentage: Math.round(T * 10) / 10,
+      color: U(t.id)
     };
-  }, Ce = (r) => {
-    if (!I.current) return;
-    const j = I.current.getBoundingClientRect();
-    K({ x: r.clientX - j.left + 12, y: r.clientY - j.top + 12 });
-  }, ke = (r) => {
-    z(r), O && O(ie(r));
-  }, _e = () => {
-    z(null), O && O(null);
-  }, Ee = (r) => {
-    Z && Z(ie(r));
-  }, Se = U ? `fill-opacity ${L}ms ease, stroke ${L}ms ease` : void 0;
-  return /* @__PURE__ */ d.jsxs(
+  }, ge = (t) => {
+    if (!L.current) return;
+    const T = L.current.getBoundingClientRect();
+    te({ x: t.clientX - T.left + 12, y: t.clientY - T.top + 12 });
+  }, ke = (t) => {
+    J(t), V && V(fe(t));
+  }, Se = () => {
+    J(null), V && V(null);
+  }, _e = (t) => {
+    K && K(fe(t));
+  }, Me = k ? `fill-opacity ${O}ms ease, stroke ${O}ms ease` : void 0;
+  return /* @__PURE__ */ h.jsxs(
     "div",
     {
-      ref: I,
-      className: `react-venn-container ${w}`,
+      ref: L,
+      className: `react-venn-container ${F}`,
       style: {
         width: typeof a == "number" ? `${a}px` : a,
         height: typeof o == "number" ? `${o}px` : o,
-        ...Q
+        ...ee
       },
       children: [
-        /* @__PURE__ */ d.jsxs(
+        /* @__PURE__ */ h.jsxs(
           "svg",
           {
             className: "react-venn-svg",
-            viewBox: `0 0 ${t} ${u}`,
+            viewBox: `0 0 ${n} ${B}`,
             width: "100%",
             height: "100%",
             children: [
-              e === 4 && /* @__PURE__ */ d.jsx("defs", { children: ["A", "B", "C", "D"].map((r) => /* @__PURE__ */ d.jsxs(de.Fragment, { children: [
-                /* @__PURE__ */ d.jsx("clipPath", { id: `clip-base-${r}`, children: /* @__PURE__ */ d.jsx("path", { d: Y[r] }) }),
-                /* @__PURE__ */ d.jsx("clipPath", { id: `not-${r}`, children: /* @__PURE__ */ d.jsx("path", { d: `M -1000 -1000 H 3000 V 3000 H -1000 Z ${Y[r]}`, clipRule: "evenodd" }) })
-              ] }, `clips-${r}`)) }),
-              m.map((r) => {
-                const j = ee(r.id), C = (E == null ? void 0 : E.id) === r.id, te = r.isMasked && r.baseId ? Y[r.baseId] : r.path;
-                let V = /* @__PURE__ */ d.jsx(
+              (e === 3 || e === 4 || e === 5) && /* @__PURE__ */ h.jsx("defs", { children: (e === 5 ? ["A", "B", "C", "D", "E"] : e === 4 ? ["A", "B", "C", "D"] : ["A", "B", "C"]).map((t) => /* @__PURE__ */ h.jsxs(he.Fragment, { children: [
+                /* @__PURE__ */ h.jsx("clipPath", { id: `clip-base-${t}`, children: /* @__PURE__ */ h.jsx("path", { d: Y[t] }) }),
+                /* @__PURE__ */ h.jsx("clipPath", { id: `not-${t}`, children: /* @__PURE__ */ h.jsx("path", { d: `M -1000 -1000 H 3000 V 3000 H -1000 Z ${Y[t]}`, clipRule: "evenodd" }) })
+              ] }, `clips-${t}`)) }),
+              m.map((t) => {
+                const T = U(t.id), S = (g == null ? void 0 : g.id) === t.id, re = t.isMasked && t.baseId ? Y[t.baseId] : t.path;
+                let R = /* @__PURE__ */ h.jsx(
                   "path",
                   {
-                    d: te,
-                    fill: j,
-                    fillOpacity: C ? l : n,
-                    stroke: C ? F : B,
-                    strokeWidth: A,
-                    style: { transition: Se },
+                    d: re,
+                    fill: T,
+                    fillOpacity: S ? l : r,
+                    stroke: S ? ne : z,
+                    strokeWidth: C,
+                    style: { transition: Me },
                     className: "react-venn-region",
-                    onMouseEnter: () => ke(r),
-                    onMouseLeave: _e,
-                    onMouseMove: Ce,
-                    onClick: () => Ee(r)
+                    onMouseEnter: () => ke(t),
+                    onMouseLeave: Se,
+                    onMouseMove: ge,
+                    onClick: () => _e(t)
                   }
                 );
-                return r.isMasked && (r.clipIds && r.clipIds.forEach((W) => {
-                  V = /* @__PURE__ */ d.jsx("g", { clipPath: `url(#clip-base-${W})`, children: V }, `clip-${W}`);
-                }), r.maskIds && r.maskIds.forEach((W) => {
-                  V = /* @__PURE__ */ d.jsx("g", { clipPath: `url(#not-${W})`, children: V }, `mask-${W}`);
-                })), /* @__PURE__ */ d.jsx(de.Fragment, { children: V }, r.id);
+                return t.isMasked && (t.clipIds && t.clipIds.forEach((w) => {
+                  R = /* @__PURE__ */ h.jsx("g", { clipPath: `url(#clip-base-${w})`, children: R }, `clip-${w}`);
+                }), t.maskIds && t.maskIds.forEach((w) => {
+                  R = /* @__PURE__ */ h.jsx("g", { clipPath: `url(#not-${w})`, children: R }, `mask-${w}`);
+                })), /* @__PURE__ */ h.jsx(he.Fragment, { children: R }, t.id);
               }),
-              m.map((r) => {
-                const j = (E == null ? void 0 : E.id) === r.id, C = r.labelPosition, te = ie(r);
-                if (S)
-                  return /* @__PURE__ */ d.jsx(
+              m.map((t) => {
+                const T = (g == null ? void 0 : g.id) === t.id, S = t.labelPosition, re = fe(t);
+                if (v)
+                  return /* @__PURE__ */ h.jsx(
                     "foreignObject",
                     {
-                      x: C.x - 50,
-                      y: C.y - 20,
+                      x: S.x - 50,
+                      y: S.y - 20,
                       width: 100,
                       height: 40,
                       style: { overflow: "visible", pointerEvents: "none" },
-                      children: S(te)
+                      children: v(re)
                     },
-                    `label-${r.id}`
+                    `label-${t.id}`
                   );
-                const V = $ && r.label, W = y && r.value !== void 0;
-                if (!V && !W) return null;
-                const he = j ? F : D.text ?? "#1e293b", Ae = D.valueText ?? "#475569";
-                return /* @__PURE__ */ d.jsx(
+                const R = $ && t.label, w = f && t.value !== void 0;
+                if (!R && !w) return null;
+                const se = T ? ne : _.text ?? "#1e293b", G = _.valueText ?? "#475569";
+                return /* @__PURE__ */ h.jsx(
                   "g",
                   {
                     className: "react-venn-text-group",
-                    children: V && W ? /* @__PURE__ */ d.jsxs(d.Fragment, { children: [
-                      /* @__PURE__ */ d.jsx(
+                    children: R && w ? /* @__PURE__ */ h.jsxs(h.Fragment, { children: [
+                      /* @__PURE__ */ h.jsx(
                         "text",
                         {
-                          x: C.x,
-                          y: C.y - 7,
+                          x: S.x,
+                          y: S.y - 7,
                           className: "react-venn-label",
-                          fontSize: P,
-                          fill: he,
-                          style: H,
-                          children: r.label
+                          fontSize: N,
+                          fill: se,
+                          style: Z,
+                          children: t.label
                         }
                       ),
-                      /* @__PURE__ */ d.jsx(
+                      /* @__PURE__ */ h.jsx(
                         "text",
                         {
-                          x: C.x,
-                          y: C.y + P + 1,
+                          x: S.x,
+                          y: S.y + N + 1,
                           className: "react-venn-value",
-                          fontSize: P - 1,
-                          fill: Ae,
-                          style: X,
-                          children: re(r.value, r.id)
+                          fontSize: N - 1,
+                          fill: G,
+                          style: Q,
+                          children: ae(t.value, t.id)
                         }
                       )
-                    ] }) : V ? /* @__PURE__ */ d.jsx(
+                    ] }) : R ? /* @__PURE__ */ h.jsx(
                       "text",
                       {
-                        x: C.x,
-                        y: C.y,
+                        x: S.x,
+                        y: S.y,
                         className: "react-venn-label",
-                        fontSize: P,
-                        fill: he,
-                        style: H,
-                        children: r.label
+                        fontSize: N,
+                        fill: se,
+                        style: Z,
+                        children: t.label
                       }
-                    ) : /* @__PURE__ */ d.jsx(
+                    ) : /* @__PURE__ */ h.jsx(
                       "text",
                       {
-                        x: C.x,
-                        y: C.y,
+                        x: S.x,
+                        y: S.y,
                         className: "react-venn-value",
-                        fontSize: P - 1,
-                        fill: Ae,
-                        style: X,
-                        children: re(r.value, r.id)
+                        fontSize: N - 1,
+                        fill: G,
+                        style: Q,
+                        children: ae(t.value, t.id)
                       }
                     )
                   },
-                  `text-${r.id}`
+                  `text-${t.id}`
                 );
               })
             ]
           }
         ),
-        x && N && /* @__PURE__ */ d.jsx(
+        c && b && /* @__PURE__ */ h.jsx(
           "div",
           {
             className: "react-venn-tooltip visible",
             style: {
-              left: `${G.x}px`,
-              top: `${G.y}px`,
-              backgroundColor: D.tooltipBg,
-              color: D.tooltipText,
-              border: `1px solid ${D.tooltipBorder}`
+              left: `${q.x}px`,
+              top: `${q.y}px`,
+              backgroundColor: _.tooltipBg,
+              color: _.tooltipText,
+              border: `1px solid ${_.tooltipBorder}`
             },
-            children: _ ? _(N) : /* @__PURE__ */ d.jsxs(d.Fragment, { children: [
-              /* @__PURE__ */ d.jsx("div", { className: "react-venn-tooltip-title", children: N.label }),
-              /* @__PURE__ */ d.jsxs("div", { className: "react-venn-tooltip-row", children: [
-                /* @__PURE__ */ d.jsx("span", { children: "Value:" }),
-                /* @__PURE__ */ d.jsx("span", { className: "react-venn-tooltip-value", children: re(N.value, N.id) })
+            children: y ? y(b) : /* @__PURE__ */ h.jsxs(h.Fragment, { children: [
+              /* @__PURE__ */ h.jsx("div", { className: "react-venn-tooltip-title", children: b.label }),
+              /* @__PURE__ */ h.jsxs("div", { className: "react-venn-tooltip-row", children: [
+                /* @__PURE__ */ h.jsx("span", { children: "Value:" }),
+                /* @__PURE__ */ h.jsx("span", { className: "react-venn-tooltip-value", children: ae(b.value, b.id) })
               ] }),
-              /* @__PURE__ */ d.jsxs("div", { className: "react-venn-tooltip-row", children: [
-                /* @__PURE__ */ d.jsx("span", { children: "Percentage:" }),
-                /* @__PURE__ */ d.jsxs("span", { className: "react-venn-tooltip-percent", children: [
-                  N.percentage,
+              /* @__PURE__ */ h.jsxs("div", { className: "react-venn-tooltip-row", children: [
+                /* @__PURE__ */ h.jsx("span", { children: "Percentage:" }),
+                /* @__PURE__ */ h.jsxs("span", { className: "react-venn-tooltip-percent", children: [
+                  b.percentage,
                   "%"
                 ] })
               ] })
@@ -908,7 +1107,7 @@ const ze = ({
       ]
     }
   );
-}, T = {
+}, M = {
   setsCount: 2,
   theme: "classic",
   width: 400,
@@ -927,56 +1126,56 @@ const ze = ({
   spacing2: 0.55,
   spacing3: 0.5
 };
-function Be(e) {
+function me(e) {
   return e.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 }
 function ye(e) {
-  const c = e.sets.map((f) => `'${f}'`).join(", ");
-  return `{ name: '${Be(e.name)}', sets: [${c}], value: ${e.value} }`;
+  const i = e.sets.map((A) => `'${A}'`).join(", ");
+  return `{ name: '${me(e.name)}', sets: [${i}], value: ${e.value} }`;
 }
-function Le(e) {
+function Je(e) {
   return e.length === 0 ? "[]" : e.length === 1 ? `[${ye(e[0])}]` : `[
-${e.map((c) => `    ${ye(c)}`).join(`,
+${e.map((i) => `    ${ye(i)}`).join(`,
 `)}
   ]`;
 }
-function Ye(e) {
+function qe(e) {
   return `{{
-${Object.entries(e).map(([f, i]) => `    ${f}: '${i}'`).join(`,
+${Object.entries(e).map(([A, u]) => `    ${A}: '${u}'`).join(`,
 `)}
   }}`;
 }
-function We(e) {
-  return e === 2 ? T.spacing2 : T.spacing3;
+function He(e) {
+  return e === 2 ? M.spacing2 : M.spacing3;
 }
-function Ge(e, c = {}) {
+function Qe(e, i = {}) {
   const {
-    includeImports: f = !0,
-    packageName: i = "react-venn",
+    includeImports: A = !0,
+    packageName: u = "react-venn",
     includeStyles: a = !0,
     includeValueFormat: o = !1,
     valueFormatPlaceholder: s = "(v) => /* your formatter */",
-    indent: h = "  "
-  } = c, n = e.setsCount ?? T.setsCount, l = [];
-  n !== T.setsCount && l.push(`setsCount={${n}}`), l.push(`data={${Le(e.data)}}`), e.theme && e.theme !== T.theme && typeof e.theme == "string" && l.push(`theme="${e.theme}"`), e.colors && Object.keys(e.colors).length > 0 && l.push(`colors=${Ye(e.colors)}`), e.width !== void 0 && e.width !== T.width && l.push(typeof e.width == "number" ? `width={${e.width}}` : `width="${e.width}"`), e.height !== void 0 && e.height !== T.height && l.push(typeof e.height == "number" ? `height={${e.height}}` : `height="${e.height}"`), e.radius !== void 0 && l.push(`radius={${e.radius}}`), e.spacing !== void 0 && e.spacing !== We(n) && l.push(`spacing={${e.spacing.toFixed(2)}}`), e.strokeWidth !== void 0 && e.strokeWidth !== T.strokeWidth && l.push(`strokeWidth={${e.strokeWidth}}`), e.fillOpacity !== void 0 && e.fillOpacity !== T.fillOpacity && l.push(`fillOpacity={${e.fillOpacity.toFixed(2)}}`), e.hoverOpacity !== void 0 && e.hoverOpacity !== T.hoverOpacity && l.push(`hoverOpacity={${e.hoverOpacity.toFixed(2)}}`), e.fontSize !== void 0 && e.fontSize !== T.fontSize && l.push(`fontSize={${e.fontSize}}`), e.strokeColor !== void 0 && e.strokeColor !== T.strokeColor && l.push(`strokeColor="${e.strokeColor}"`), e.hoverStrokeColor !== void 0 && e.hoverStrokeColor !== T.hoverStrokeColor && l.push(`hoverStrokeColor="${e.hoverStrokeColor}"`), e.showLabels === !1 && l.push("showLabels={false}"), e.showValues === !1 && l.push("showValues={false}"), e.showTooltip === !1 && l.push("showTooltip={false}"), e.animated === !1 && l.push("animated={false}"), e.animationDuration !== void 0 && e.animationDuration !== T.animationDuration && l.push(`animationDuration={${e.animationDuration}}`), e.className && l.push(`className="${Be(e.className)}"`), o && l.push(`valueFormat={${s}}`);
-  const A = `<VennDiagram
-${l.map((v) => `${h}${v}`).join(`
+    indent: d = "  "
+  } = i, r = e.setsCount ?? M.setsCount, l = [];
+  r !== M.setsCount && l.push(`setsCount={${r}}`), l.push(`data={${Je(e.data)}}`), e.theme && e.theme !== M.theme && typeof e.theme == "string" && l.push(`theme="${e.theme}"`), e.colors && Object.keys(e.colors).length > 0 && l.push(`colors=${qe(e.colors)}`), e.width !== void 0 && e.width !== M.width && l.push(typeof e.width == "number" ? `width={${e.width}}` : `width="${e.width}"`), e.height !== void 0 && e.height !== M.height && l.push(typeof e.height == "number" ? `height={${e.height}}` : `height="${e.height}"`), e.radius !== void 0 && l.push(`radius={${e.radius}}`), e.spacing !== void 0 && e.spacing !== He(r) && l.push(`spacing={${e.spacing.toFixed(2)}}`), e.strokeWidth !== void 0 && e.strokeWidth !== M.strokeWidth && l.push(`strokeWidth={${e.strokeWidth}}`), e.fillOpacity !== void 0 && e.fillOpacity !== M.fillOpacity && l.push(`fillOpacity={${e.fillOpacity.toFixed(2)}}`), e.hoverOpacity !== void 0 && e.hoverOpacity !== M.hoverOpacity && l.push(`hoverOpacity={${e.hoverOpacity.toFixed(2)}}`), e.fontSize !== void 0 && e.fontSize !== M.fontSize && l.push(`fontSize={${e.fontSize}}`), e.strokeColor !== void 0 && e.strokeColor !== M.strokeColor && l.push(`strokeColor="${e.strokeColor}"`), e.hoverStrokeColor !== void 0 && e.hoverStrokeColor !== M.hoverStrokeColor && l.push(`hoverStrokeColor="${e.hoverStrokeColor}"`), e.showLabels === !1 && l.push("showLabels={false}"), e.showValues === !1 && l.push("showValues={false}"), e.showTooltip === !1 && l.push("showTooltip={false}"), e.animated === !1 && l.push("animated={false}"), e.animationDuration !== void 0 && e.animationDuration !== M.animationDuration && l.push(`animationDuration={${e.animationDuration}}`), e.className && l.push(`className="${me(e.className)}"`), o && l.push(`valueFormat={${s}}`);
+  const C = `<VennDiagram
+${l.map((D) => `${d}${D}`).join(`
 `)}
 />`;
-  if (!f) return A;
-  const k = [`import { VennDiagram } from '${i}';`];
-  return a && k.push(`import '${i}/style.css';`), `${k.join(`
+  if (!A) return C;
+  const p = [`import { VennDiagram } from '${u}';`];
+  return a && p.push(`import '${u}/style.css';`), `${p.join(`
 `)}
 
-${A}`;
+${C}`;
 }
 export {
-  ue as THEMES,
-  T as VENN_DIAGRAM_DEFAULTS,
-  ze as VennDiagram,
-  Ge as formatVennDiagramCode,
-  Ne as get2SetVennPaths,
-  Ie as get3SetVennPaths,
-  we as parseVennDataItems,
-  Oe as setsToRegionId
+  de as THEMES,
+  M as VENN_DIAGRAM_DEFAULTS,
+  Ze as VennDiagram,
+  Qe as formatVennDiagramCode,
+  Le as get2SetVennPaths,
+  We as get3SetVennPaths,
+  Fe as parseVennDataItems,
+  Ve as setsToRegionId
 };
